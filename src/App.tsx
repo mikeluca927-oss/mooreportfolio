@@ -1037,7 +1037,7 @@ function Site({ onReady }: { onReady: () => void }) {
     on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
   }, [route])
   useEffect(() => {
-    const t: Record<string, string> = { '/finance-scholars': 'Finance Scholars', '/finance-scholars/scholars': 'Scholars', '/finance-scholars/alumni': 'Alumni', '/finance-scholars/program': 'Program', '/finance-scholars/placements': 'Placements', '/finance-scholars/apply': 'Apply', '/clubs': 'Clubs' }
+    const t: Record<string, string> = { '/finance-scholars': 'Finance Scholars', '/finance-scholars/scholars': 'Scholars', '/finance-scholars/alumni': 'Alumni', '/finance-scholars/program': 'Program', '/finance-scholars/placements': 'Placements', '/finance-scholars/apply': 'Apply', '/clubs': 'The Portfolio' }
     const club = route.startsWith('/club/') ? CLUBS.find(c => c.slug === route.slice(6)) : null
     document.title = club ? `${club.name} | Moore Finance Portfolio` : t[route] ? `${t[route]} | Moore Finance Portfolio` : 'Moore Finance Portfolio'
   }, [route])
@@ -1052,7 +1052,7 @@ function Site({ onReady }: { onReady: () => void }) {
     case '/finance-scholars/program': page = <><PageHeader title="The program." intro="Advanced coursework, data source instruction, live case studies with industry partners, career management training and alumni networking." /><Program /></>; break
     case '/finance-scholars/placements': page = <><PageHeader title="Placements." intro="Where Finance Scholars intern and start their careers, firm by firm." /><Placements data={data} onOpen={setOpen} /></>; break
     case '/finance-scholars/apply': page = <><PageHeader title="How to apply." intro="The next round is fall 2027, for the Class of 2030. The program admits about 30 students each year and is rigorous and highly competitive." /><Apply /></>; break
-    case '/clubs': page = <><PageHeader title="The clubs." intro={`${CLUBS.length} finance clubs, investment funds and programs at the Moore School. Open any card for its overview, current board and links.`} /><ClubsPage /></>; break
+    case '/clubs': page = <><PageHeader title="The Portfolio." intro={`${CLUBS.length} finance clubs, investment funds and programs at the Moore School. Open any card for its overview, current board and links.`} /><ClubsPage /></>; break
     default: page = club ? <ClubPage c={club} data={data} onOpen={setOpen} /> : <PortfolioHome data={data} />
   }
   return (
