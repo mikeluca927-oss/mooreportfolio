@@ -580,5 +580,5 @@ const LOGO_IDS: Record<string, string> = {
  "carolina-fund": "8b40d76a-072f-4ff4-9669-499dffccf2566ed5bacc-5ac8-4c72-8bfd-ffa21abcba8a.png",
  "wibc": "c3264f20-2ae9-4134-9fb5-b901e1d70892f83b1df4-c0d6-4ab3-b949-955debfc7114.PNG"
 }
-const LOCAL: Record<string, string> = { 'finance-scholars': 'mark-garnet.png', smif: 'mark-garnet.png' }
+const LOCAL: Record<string, string> = { 'finance-scholars': 'clubs/finance-scholars.jpg', smif: 'clubs/smif.jpg' }
 for (const c of CLUBS) c.logo = LOCAL[c.slug] ?? (LOGO_IDS[c.slug] ? CDN + LOGO_IDS[c.slug] + '?preset=med-sq' : undefined)
