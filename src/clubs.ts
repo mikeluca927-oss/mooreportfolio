@@ -614,7 +614,7 @@ for (const c of CLUBS) c.logo = LOCAL[c.slug] ?? (LOGO_IDS[c.slug] ? CDN + LOGO_
    inside a padded tile with no visible seam. */
 const LOGO_BG: Record<string, string> = {
   'finance-scholars': '#000', smif: '#000', 'garnet-fund': '#000', 'quant-fund': '#000', 'phi-gamma-nu': '#000',
-  cows: 'rgb(5,3,4)', gaig: 'rgb(102,21,20)', 'carolina-wealth-initiative': 'rgb(67,15,19)', 'carolina-fund': 'rgb(222,222,222)', ges: 'rgb(144,31,33)',
+  cows: 'rgb(5,3,4)', gaig: 'rgb(102,21,20)', 'carolina-wealth-initiative': 'rgb(67,15,19)', ges: 'rgb(144,31,33)',
   'alpha-kappa-psi': 'rgb(6,31,62)', 'delta-sigma-pi': 'rgb(47,20,13)', 'phi-chi-theta': 'rgb(183,183,183)',
 }
 for (const c of CLUBS) c.logoBg = LOGO_BG[c.slug] ?? '#fff'

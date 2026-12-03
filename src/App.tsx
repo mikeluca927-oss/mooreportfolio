@@ -31,7 +31,7 @@ const tier = (f: string) => TIER1.includes(f) ? 0 : TIER2.includes(f) ? 1 : 2
 function Photo({ p, className = '' }: { p: Person; className?: string }) {
   return p.photo
     ? <img src={p.photo} alt={p.name} loading="lazy" width={640} height={640} className={'block aspect-square w-full object-cover object-top ' + className} />
-    : <div className={'aspect-square w-full grid place-items-center bg-mist text-ink/40 font-display text-4xl ' + className}>{initials(p.name)}</div>
+    : <div className={'aspect-square w-full min-w-full grid place-items-center bg-mist text-ink/40 font-display text-4xl ' + className}>{initials(p.name)}</div>
 }
 
 const FS = '#/finance-scholars'
@@ -248,7 +248,7 @@ function Scholars({ list, onOpen }: { list: Person[]; onOpen: (p: Person) => voi
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-8">
         {shown.map((p, i) => (
           <button key={p.url} onClick={() => onOpen(p)} className="group text-left flex flex-col justify-start self-start w-full rise" style={{ animationDelay: `${Math.min(i * 20, 400)}ms` }}>
-            <div className="overflow-hidden bg-mist">
+            <div className="w-full overflow-hidden bg-mist">
               <Photo p={p} className="grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500" />
             </div>
             <div className="mt-3 text-[13px] font-medium text-garnet">Class of {p.year}</div>
@@ -588,8 +588,8 @@ function Home({ data }: { data: Data }) {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {recent.map(p => (
-            <a key={p.url} href="#/finance-scholars/scholars" className="group flex flex-col self-start">
-              <div className="overflow-hidden bg-mist"><Photo p={p} className="grayscale group-hover:grayscale-0 transition-all duration-500" /></div>
+            <a key={p.url} href="#/finance-scholars/scholars" className="group flex flex-col self-start w-full">
+              <div className="w-full overflow-hidden bg-mist"><Photo p={p} className="grayscale group-hover:grayscale-0 transition-all duration-500" /></div>
               <div className="mt-2.5 text-[13px] font-medium text-garnet">Class of {p.year}</div>
               <div className="font-medium leading-snug">{p.name}</div>
               <div className="mt-0.5 text-[13px] text-ink/55 leading-snug">{best(p)!.e.status === 'past' ? 'Interned at ' : best(p)!.e.status === 'now' ? '' : 'Incoming, '}{best(p)!.e.firm}</div>
@@ -623,7 +623,7 @@ function ClubLogo({ c, className = '', size = 'md', eager = false }: { c: Club; 
   const [failed, setFailed] = useState(false)
   const txt = size === 'lg' ? 'text-3xl' : size === 'sm' ? 'text-sm' : 'text-xl'
   if (c.logo && !failed)
-    return <img src={c.logo} alt={`${c.name} logo`} loading={eager ? 'eager' : 'lazy'} draggable={false} onError={() => setFailed(true)} className={'object-contain ' + className} />
+    return <img src={c.logo} alt={`${c.name} logo`} loading={eager ? 'eager' : 'lazy'} draggable={false} onError={() => setFailed(true)} className={'object-contain min-w-0 min-h-0 max-w-full max-h-full ' + className} />
   return <div className={`grid place-items-center font-display text-garnet tracking-tight ${txt} ${className}`}>{monogram(c)}</div>
 }
 
@@ -941,7 +941,7 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
               const p = people.get(o.name.toLowerCase())
               const inner = (
                 <>
-                  <div className="overflow-hidden bg-white">
+                  <div className="w-full overflow-hidden bg-white">
                     {p?.photo ? <Photo p={p} className="grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-500" />
                       : <div className="aspect-square w-full grid place-items-center bg-white text-ink/30 font-display text-4xl">{initials(o.name)}</div>}
                   </div>
@@ -951,8 +951,8 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
                 </>
               )
               return p
-                ? <button key={i} onClick={() => onOpen(p)} className="group text-left flex flex-col self-start rise" style={{ animationDelay: `${i * 30}ms` }}>{inner}</button>
-                : <div key={i} className="flex flex-col self-start rise" style={{ animationDelay: `${i * 30}ms` }}>{inner}</div>
+                ? <button key={i} onClick={() => onOpen(p)} className="group text-left flex flex-col self-start w-full rise" style={{ animationDelay: `${i * 30}ms` }}>{inner}</button>
+                : <div key={i} className="flex flex-col self-start w-full rise" style={{ animationDelay: `${i * 30}ms` }}>{inner}</div>
             })}
           </div>
         </div>
