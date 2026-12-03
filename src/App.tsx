@@ -826,12 +826,20 @@ function PortfolioHome({ data }: { data: Data }) {
   )
 }
 
+const PINNED = ['finance-scholars', 'freshman-finance-academy', 'smif', 'carolina-fund', 'garnet-fund', 'cfia', 'alpha-kappa-psi', 'delta-sigma-pi', 'gamecock-consulting']
+// pinned clubs first in this order, everyone else shuffled once per page load
+const PORTFOLIO_ORDER = (() => {
+  const rest = CLUBS.filter(c => !PINNED.includes(c.slug))
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]] }
+  return [...PINNED.map(s => CLUBS.find(c => c.slug === s)!), ...rest]
+})()
+
 function ClubsPage() {
   const initial = decodeURIComponent((location.hash.split('?c=')[1] || '')) as Category | ''
   const [cat, setCat] = useState<Category | 'all'>(CATEGORIES.includes(initial as Category) ? initial as Category : 'all')
   const [q, setQ] = useState('')
   const f = q.trim().toLowerCase()
-  const shown = CLUBS.filter(c => (cat === 'all' || c.category === cat) && (!f || [c.name, c.short, c.tagline, ...c.focus].join(' ').toLowerCase().includes(f)))
+  const shown = PORTFOLIO_ORDER.filter(c => (cat === 'all' || c.category === cat) && (!f || [c.name, c.short, c.tagline, ...c.focus].join(' ').toLowerCase().includes(f)))
   return (
     <section className="px-6 sm:px-10 md:px-14 py-16 md:py-24 max-w-[1400px] mx-auto">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
