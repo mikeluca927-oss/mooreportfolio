@@ -632,7 +632,7 @@ function LogoSphere() {
   const tiles = useRef<(HTMLAnchorElement | null)[]>([])
   const [hover, setHover] = useState<Club | null>(null)
   const items = useMemo(() => {
-    const list = [...CLUBS, ...CLUBS.filter(c => c.logo).slice(0, 13)]
+    const list = CLUBS
     const n = list.length, golden = Math.PI * (3 - Math.sqrt(5))
     return list.map((c, i) => {
       const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i
@@ -644,12 +644,11 @@ function LogoSphere() {
     const el = wrap.current; if (!el) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const speed = reduce ? 0 : 0.0018, pitch = -0.2
-    let yaw = 0.6, raf = 0, R = 300, size = 120, W = 1, H = 1
+    let yaw = 0.6, raf = 0, R = 300, size = 120
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight
-      W = w; H = h
-      R = w < 640 ? Math.min(w * 0.6, h * 0.36) : Math.min(w * 0.4, h * 0.35, 400)
-      size = w < 640 ? 66 : w < 1024 ? 100 : 128
+      R = Math.min(w, h) * 0.4
+      size = Math.round(R * 0.4)
     }
     resize()
     const ro = new ResizeObserver(resize); ro.observe(el)
@@ -666,12 +665,9 @@ function LogoSphere() {
         const rotY = Math.atan2(x1, z2) * 180 / Math.PI, rotX = -Math.asin(Math.max(-1, Math.min(1, y2))) * 180 / Math.PI
         t.style.width = t.style.height = size + 'px'
         t.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, ${z}px) rotateY(${rotY}deg) rotateX(${rotX}deg)`
-        // keep the headline readable: front tiles crossing the center fade and blur
-        const d = W < 640 ? Math.hypot(x / (W * 0.42), y / (H * 0.3)) : Math.hypot(x / (W * 0.33), y / (H * 0.24))
-        const clear = z2 > 0 ? Math.min(1, Math.max(0, (d - 0.55) / 0.5)) : 1
-        t.style.opacity = String((0.1 + Math.pow(depth, 1.4) * 0.9) * (0.12 + 0.88 * clear))
-        t.style.filter = depth < 0.5 ? `grayscale(1) brightness(${0.5 + depth * 0.6})` : clear < 1 ? `blur(${(1 - clear) * 3}px)` : 'none'
-        t.style.pointerEvents = z2 > 0.15 && clear > 0.6 ? 'auto' : 'none'
+        t.style.opacity = String(Math.pow(Math.min(1, Math.max(0, (z2 - 0.22) / 0.4)), 1.2))
+        t.style.filter = depth < 0.72 ? `grayscale(${(0.72 - depth) * 3}) brightness(${0.6 + depth * 0.55})` : 'none'
+        t.style.pointerEvents = z2 > 0.4 ? 'auto' : 'none'
       })
       raf = requestAnimationFrame(frame)
     }
@@ -690,7 +686,7 @@ function LogoSphere() {
           </a>
         ))}
       </div>
-      <div className={`pointer-events-none absolute left-1/2 bottom-8 md:bottom-10 -translate-x-1/2 px-4 py-2 rounded-full bg-white text-ink text-sm font-medium shadow-2xl transition-all duration-300 whitespace-nowrap ${hover ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
+      <div className={`pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 px-4 py-2 rounded-full bg-white text-ink text-sm font-medium shadow-2xl transition-all duration-300 whitespace-nowrap ${hover ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
         {hover?.name}
       </div>
     </div>
@@ -702,17 +698,19 @@ function PortfolioHero() {
   return (
     <section className="relative bg-[#0b0909] text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
-      <div className="relative h-[100svh] min-h-[640px] max-h-[1000px]">
-        <LogoSphere />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_42%_34%_at_50%_52%,rgba(11,9,9,.92),rgba(11,9,9,.55)_55%,transparent_80%)]" />
-        <div className="pointer-events-none relative h-full flex flex-col items-center justify-center text-center px-6">
-          <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business<span className="w-8 h-px bg-garnet" /></div>
-          <h1 className="mt-6 font-display text-[44px] sm:text-6xl xl:text-[76px] tracking-tight leading-[1.03] max-w-4xl">Every finance club at the Moore School.</h1>
-          <p className="mt-5 font-display text-xl md:text-2xl text-white/60 tracking-tight">{CLUBS.length} clubs, funds and programs. One place to find yours.</p>
-          <div className="pointer-events-auto mt-10 flex flex-wrap justify-center gap-3">
+      <div className="relative px-6 sm:px-10 md:px-14 pt-24 md:pt-28 pb-12 md:pb-16 max-w-[1400px] mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-4 lg:gap-10 items-center lg:min-h-[min(100svh,960px)]">
+        <div className="order-2 lg:order-1 relative z-10">
+          <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
+          <h1 className="mt-7 font-display text-[46px] sm:text-6xl xl:text-[76px] tracking-tight leading-[1.03]">Every finance club at the Moore School.</h1>
+          <p className="mt-6 font-display text-xl md:text-2xl text-white/60 tracking-tight max-w-lg">{CLUBS.length} clubs, funds and programs. One place to find yours.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
             <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Browse all clubs <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
-            <a href={FS} className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg bg-[#0b0909]/40 backdrop-blur-sm hover:bg-white/[0.06] transition-colors">Finance Scholars</a>
+            <a href={FS} className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/[0.06] transition-colors">Finance Scholars</a>
           </div>
+        </div>
+        <div className="order-1 lg:order-2 relative aspect-square w-full max-w-[420px] sm:max-w-[520px] lg:max-w-[680px] mx-auto">
+          <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(115,0,10,.35),transparent_70%)] blur-2xl" />
+          <LogoSphere />
         </div>
       </div>
       <div className="relative bg-white text-ink border-t border-gray-200">
