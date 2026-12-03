@@ -629,8 +629,7 @@ function ClubLogo({ c, className = '', size = 'md' }: { c: Club; className?: str
 /* ---------- Rotating sphere of club logos ---------- */
 function LogoSphere() {
   const wrap = useRef<HTMLDivElement>(null)
-  const tiles = useRef<(HTMLAnchorElement | null)[]>([])
-  const [hover, setHover] = useState<Club | null>(null)
+  const tiles = useRef<(HTMLDivElement | null)[]>([])
   const items = useMemo(() => {
     const list = CLUBS
     const n = list.length, golden = Math.PI * (3 - Math.sqrt(5))
@@ -667,7 +666,6 @@ function LogoSphere() {
         t.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, ${z}px) rotateY(${rotY}deg) rotateX(${rotX}deg)`
         t.style.opacity = String(Math.pow(Math.min(1, Math.max(0, (z2 - 0.22) / 0.4)), 1.2))
         t.style.filter = depth < 0.72 ? `grayscale(${(0.72 - depth) * 3}) brightness(${0.6 + depth * 0.55})` : 'none'
-        t.style.pointerEvents = z2 > 0.4 ? 'auto' : 'none'
       })
       raf = requestAnimationFrame(frame)
     }
@@ -676,18 +674,14 @@ function LogoSphere() {
   }, [items])
 
   return (
-    <div ref={wrap} className="absolute inset-0 select-none" style={{ perspective: '1100px' }} aria-hidden="true">
+    <div ref={wrap} className="pointer-events-none absolute inset-0 select-none" style={{ perspective: '1100px' }} aria-hidden="true">
       <div className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
         {items.map(({ c }, i) => (
-          <a key={i} ref={el => { tiles.current[i] = el }} href={clubHref(c)} tabIndex={-1}
-            onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)}
-            className="absolute left-0 top-0 bg-white rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,.7)] p-1.5 grid place-items-center [backface-visibility:hidden] transition-[box-shadow] duration-200 hover:ring-2 hover:ring-garnet">
+          <div key={i} ref={el => { tiles.current[i] = el }}
+            className="absolute left-0 top-0 bg-white rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,.7)] p-1.5 grid place-items-center [backface-visibility:hidden]">
             <ClubLogo c={c} size="sm" className="w-full h-full rounded-md" />
-          </a>
+          </div>
         ))}
-      </div>
-      <div className={`pointer-events-none absolute left-1/2 bottom-0 -translate-x-1/2 px-4 py-2 rounded-full bg-white text-ink text-sm font-medium shadow-2xl transition-all duration-300 whitespace-nowrap ${hover ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}>
-        {hover?.name}
       </div>
     </div>
   )
