@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mail, Search } from 'lucide-react'
 import { CATEGORIES, CLUBS, type Category, type Club } from './clubs'
 
 type Exp = { title: string; firm: string; when: string; status: 'now' | 'incoming' | 'past' }
@@ -77,14 +77,14 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
               className={`py-3 border-b border-white/10 font-display text-[36px] leading-tight tracking-tight transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${isActive(h) ? 'text-white' : 'text-white/55'}`}>{l}</a>
           ))}
         </div>
-        {cta && <a href={cta[1]} onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">{cta[0]} <ArrowRight className="w-4 h-4" /></a>}
+        {cta && <a href={cta[1]} onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">{cta[0]}</a>}
       </div>
     </div>
     <nav className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 md:px-14 py-3 sm:py-3.5 flex items-center justify-between transition-colors duration-300 ${open ? '' : solid ? 'bg-white/90 backdrop-blur-md border-b border-gray-200' : dim ? 'bg-[#0b0909]/80 backdrop-blur-md border-b border-white/[0.06]' : ''}`}>
       <div className="flex items-center gap-3 sm:gap-4">
         {scholarsMode ? (
           <>
-            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /><span><span className="hidden sm:inline">Moore Finance </span>Portfolio</span></a>
+            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><span><span className="hidden sm:inline">Moore Finance </span>Portfolio</span></a>
             <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
             <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
@@ -161,7 +161,7 @@ function Hero({ data }: { data: Data }) {
           <h1 className="mt-7 font-display text-[52px] sm:text-7xl xl:text-[78px] tracking-tight leading-[1.02]">Carolina Finance Scholars</h1>
           <p className="mt-6 font-display text-2xl md:text-3xl text-white/65 tracking-tight">Built for high-trajectory finance careers.</p>
           <div className="mt-12 flex flex-wrap gap-3">
-            <a href="#/finance-scholars/scholars" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Meet the scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+            <a href="#/finance-scholars/scholars" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Meet the scholars</a>
             <a href="#/finance-scholars/placements" className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/[0.06] transition-colors">View placements</a>
           </div>
         </div>
@@ -483,7 +483,7 @@ function Apply() {
           <div className="mt-2 font-display text-3xl md:text-5xl tracking-tight">Fall 2027, for the Class of 2030</div>
           <p className="mt-4 text-white/70 max-w-2xl leading-relaxed">Current freshmen apply in the second half of the fall 2027 semester to start the program in January 2028.</p>
         </div>
-        <a href="https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php" target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors duration-200 whitespace-nowrap">Official page <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+        <a href="https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php" target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors duration-200 whitespace-nowrap">Official page</a>
       </div>
       <SectionHead>
         <p className="max-w-md text-ink/70 leading-relaxed">Applicants must have completed FINA 363 by January and plan to take all courses required for the finance major. The process runs in the second half of the fall semester.</p>
@@ -500,7 +500,7 @@ function Apply() {
       <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-gray-200 pt-8">
         <p className="text-ink/70 max-w-xl">This year's round for the Class of 2029 closed October 20, 2026, with final decisions expected by December 16, 2026. Watch the official page for next year's exact deadline.</p>
         <a href="mailto:financescholars@moore.sc.edu" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-ink text-white text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors duration-200">
-          financescholars@moore.sc.edu <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+          financescholars@moore.sc.edu
         </a>
       </div>
     </section>
@@ -557,7 +557,7 @@ function Profile({ p, onClose }: { p: Person | null; onClose: () => void }) {
               </ul>
             )}
             <div className="mt-6 flex gap-2">
-              <a href={p.url} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-5 py-3 bg-ink text-white text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors duration-200">{p.url.includes('linkedin.com') ? 'View LinkedIn' : 'View source'} <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+              <a href={p.url} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 px-5 py-3 bg-ink text-white text-sm font-medium rounded-lg hover:bg-ink/90 transition-colors duration-200">{p.url.includes('linkedin.com') ? 'View LinkedIn' : 'View source'}</a>
               <button onClick={onClose} className="px-5 py-3 bg-mist text-sm font-medium rounded-lg hover:bg-[#eaeaea] transition-colors">Close</button>
             </div>
           </div>
@@ -721,17 +721,21 @@ function PortfolioHero() {
           <div className="flex items-center justify-center gap-3 text-sm text-white/70"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business<span className="w-8 h-px bg-garnet" /></div>
           <h1 className="mt-6 font-display text-[44px] sm:text-6xl xl:text-[80px] tracking-tight leading-[1.03] max-w-4xl mx-auto [text-shadow:0_4px_30px_rgba(0,0,0,.6)]">Every finance club at the Moore School.</h1>
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Explore the Portfolio <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Explore the Portfolio</a>
             <a href={FS} className="px-6 py-3.5 border border-white/25 text-white text-sm font-medium rounded-lg bg-[#0b0909]/60 backdrop-blur-sm hover:bg-[#0b0909]/80 transition-colors">Finance Scholars</a>
           </div>
         </div>
       </div>
       <div className="relative bg-white text-ink border-t border-gray-200">
-        <div className="px-6 sm:px-10 md:px-14 py-5 sm:py-6 max-w-[1400px] mx-auto flex md:grid md:grid-cols-5 gap-8 md:gap-y-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="px-6 sm:px-10 md:px-14 py-6 max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-5">
+          <a href="#/clubs" className="group">
+            <div className="font-display text-3xl tracking-tight text-garnet">{CLUBS.length}</div>
+            <div className="text-[13px] text-ink/55">Total</div>
+          </a>
           {counts.map(([k, n]) => (
-            <a key={k} href={`#/clubs?c=${encodeURIComponent(k)}`} className="group flex-none">
+            <a key={k} href={`#/clubs?c=${encodeURIComponent(k)}`} className="group">
               <div className="font-display text-3xl tracking-tight group-hover:text-garnet transition-colors">{n}</div>
-              <div className="text-[13px] text-ink/55 whitespace-nowrap">{k}</div>
+              <div className="text-[13px] text-ink/55 leading-snug">{k}</div>
             </a>
           ))}
         </div>
@@ -749,11 +753,10 @@ function ClubCard({ c, i = 0 }: { c: Club; i?: number }) {
       </div>
       <div className="min-w-0 flex-1 sm:flex-none">
         <h3 className="sm:mt-5 font-display text-lg sm:text-2xl tracking-tight leading-tight">{c.name}</h3>
-        <p className="mt-1 sm:mt-2 text-[13px] sm:text-[14px] text-ink/65 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">{c.tagline}</p>
+        <p className="hidden sm:block mt-2 text-[14px] text-ink/65 leading-relaxed">{c.tagline}</p>
       </div>
-      <ArrowRight className="sm:hidden w-4 h-4 flex-none text-gray-400" />
       <span className="hidden sm:inline-flex mt-auto pt-6 items-center gap-2 text-sm font-medium">
-        {c.board.length ? `Board of ${c.board.length}` : 'Overview'} <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-gray-700 group-hover:translate-x-0.5 transition-all duration-200" />
+        {c.board.length ? `Board of ${c.board.length}` : 'Overview'}
       </span>
     </a>
   )
@@ -771,7 +774,7 @@ function ScholarsFeature({ data }: { data: Data }) {
             <div className="text-[13px] font-medium text-white/60">Featured program</div>
             <h2 className="mt-3 font-display text-[32px] sm:text-4xl md:text-5xl tracking-tight leading-[1.05]">Carolina Finance Scholars</h2>
             <p className="mt-4 text-white/70 max-w-xl leading-relaxed">The full Scholars directory lives here: {data.scholars.length} current scholars, {data.alumni.length} alumni, the program timeline and placements firm by firm.</p>
-            <span className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg group-hover:bg-white/90 transition-colors">Open Finance Scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></span>
+            <span className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg group-hover:bg-white/90 transition-colors">Open Finance Scholars</span>
           </div>
           <div className="grid grid-cols-3 gap-2 max-w-[360px] lg:ml-auto">
             {faces.map(p => <div key={p.url} className="overflow-hidden"><Photo p={p} className="grayscale group-hover:grayscale-0 transition-all duration-500" /></div>)}
@@ -812,10 +815,7 @@ function PortfolioHome({ data }: { data: Data }) {
                     {list.map(c => (
                       <a key={c.slug} href={clubHref(c)} className="group flex items-center gap-3.5 min-w-0">
                         <div className="w-11 h-11 flex-none rounded-lg p-1 grid place-items-center" style={{ background: c.logoBg }}><ClubLogo c={c} size="sm" className="w-full h-full grayscale group-hover:grayscale-0 transition-[filter]" /></div>
-                        <div className="min-w-0">
-                          <div className="font-medium leading-tight truncate group-hover:underline underline-offset-2">{c.name}</div>
-                          <div className="text-[13px] text-ink/55 truncate">{c.focus.join(' · ')}</div>
-                        </div>
+                        <div className="min-w-0 font-medium leading-snug group-hover:underline underline-offset-2">{c.name}</div>
                       </a>
                     ))}
                   </div>
@@ -846,7 +846,7 @@ function ClubsPage() {
   return (
     <section className="px-6 sm:px-10 md:px-14 py-10 md:py-24 max-w-[1400px] mx-auto">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 sm:mb-10">
-        <div role="tablist" className="-mx-6 px-6 sm:mx-0 sm:px-0 flex sm:flex-wrap gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div role="tablist" className="flex flex-wrap gap-1.5">
           {(['all', ...CATEGORIES] as const).map(k => (
             <button key={k} role="tab" aria-selected={cat === k} onClick={() => setCat(k)}
               className={`flex-none whitespace-nowrap px-4 py-2 text-sm rounded-lg transition-colors duration-200 ${cat === k ? 'bg-ink text-white' : 'bg-mist text-ink/70 hover:bg-[#eaeaea]'}`}>
@@ -903,7 +903,7 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
           <p className="sm:hidden mt-5 text-white/70 leading-relaxed">{c.tagline}</p>
           <div className="mt-6 sm:mt-10 flex flex-wrap gap-2 sm:gap-3">
             <a href={c.primary.href} {...(ext(c.primary.href) ? { target: '_blank', rel: 'noopener' } : {})} className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">
-              {c.primary.label} {ext(c.primary.href) ? <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" /> : <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />}
+              {c.primary.label}
             </a>
             {c.links.map(l => (
               <a key={l.href} href={l.href} target="_blank" rel="noopener" className="px-4 sm:px-5 py-3 sm:py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/[0.06] transition-colors">{l.label}</a>
