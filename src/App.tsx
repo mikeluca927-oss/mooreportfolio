@@ -618,11 +618,11 @@ function Home({ data }: { data: Data }) {
 const clubHref = (c: Club) => `#/club/${c.slug}`
 const monogram = (c: Club) => c.short || c.name.replace(/^The /, '').split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 4)
 
-function ClubLogo({ c, className = '', size = 'md' }: { c: Club; className?: string; size?: 'sm' | 'md' | 'lg' }) {
+function ClubLogo({ c, className = '', size = 'md', eager = false }: { c: Club; className?: string; size?: 'sm' | 'md' | 'lg'; eager?: boolean }) {
   const [failed, setFailed] = useState(false)
   const txt = size === 'lg' ? 'text-3xl' : size === 'sm' ? 'text-sm' : 'text-xl'
   if (c.logo && !failed)
-    return <img src={c.logo} alt={`${c.name} logo`} loading="lazy" draggable={false} onError={() => setFailed(true)} className={'object-contain ' + className} />
+    return <img src={c.logo} alt={`${c.name} logo`} loading={eager ? 'eager' : 'lazy'} draggable={false} onError={() => setFailed(true)} className={'object-contain ' + className} />
   return <div className={`grid place-items-center font-display text-garnet tracking-tight ${txt} ${className}`}>{monogram(c)}</div>
 }
 
@@ -682,9 +682,9 @@ function LogoSphere() {
       <div ref={ball} className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
         {GLOBE.map(({ c, lat, lon }, i) => (
           <div key={i} ref={el => { tiles.current[i] = el }}
-            className="absolute bg-white rounded-[12%] overflow-hidden p-[7%] grid place-items-center [backface-visibility:hidden] shadow-[0_10px_24px_-10px_rgba(0,0,0,.9)]"
+            className="absolute bg-[#161212] rounded-[12%] overflow-hidden grid place-items-center [backface-visibility:hidden] shadow-[0_10px_24px_-10px_rgba(0,0,0,.9)] ring-1 ring-white/10"
             style={{ width: dims.tile, height: dims.tile, left: -dims.tile / 2, top: -dims.tile / 2, transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${dims.R}px)` }}>
-            <ClubLogo c={c} size="sm" className="w-full h-full" />
+            <ClubLogo c={c} size="sm" eager className="w-full h-full !object-cover" />
           </div>
         ))}
       </div>
