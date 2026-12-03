@@ -626,60 +626,65 @@ function ClubLogo({ c, className = '', size = 'md' }: { c: Club; className?: str
   return <div className={`grid place-items-center font-display text-garnet tracking-tight ${txt} ${className}`}>{monogram(c)}</div>
 }
 
-/* ---------- Rotating sphere of club logos ---------- */
+/* ---------- Rotating globe of club logos (decorative) ---------- */
+const GLOBE_STEP = 20 // degrees between rows and columns
+const GLOBE = (() => {
+  const out: { c: Club; lat: number; lon: number }[] = []
+  const withLogo = CLUBS.filter(c => c.logo)
+  let k = 0
+  for (let lat = -80; lat <= 80; lat += GLOBE_STEP) {
+    const n = Math.max(4, Math.round((360 * Math.cos(lat * Math.PI / 180)) / GLOBE_STEP))
+    for (let j = 0; j < n; j++) out.push({ c: withLogo[(k++ * 7) % withLogo.length], lat, lon: (360 / n) * j + (lat / GLOBE_STEP) * 9 })
+  }
+  return out
+})()
+
 function LogoSphere() {
   const wrap = useRef<HTMLDivElement>(null)
+  const ball = useRef<HTMLDivElement>(null)
   const tiles = useRef<(HTMLDivElement | null)[]>([])
-  const items = useMemo(() => {
-    const list = CLUBS
-    const n = list.length, golden = Math.PI * (3 - Math.sqrt(5))
-    return list.map((c, i) => {
-      const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i
-      return { c, p: [Math.cos(t) * r, y, Math.sin(t) * r] as const }
-    })
-  }, [])
+  const [dims, setDims] = useState({ R: 240, tile: 70 })
 
   useEffect(() => {
     const el = wrap.current; if (!el) return
+    const ro = new ResizeObserver(() => {
+      const R = Math.min(el.clientWidth, el.clientHeight) * 0.44
+      setDims({ R, tile: R * (GLOBE_STEP * Math.PI / 180) * 0.84 })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const speed = reduce ? 0 : 0.0018, pitch = -0.2
-    let yaw = 0.6, raf = 0, R = 300, size = 120
-    const resize = () => {
-      const w = el.clientWidth, h = el.clientHeight
-      R = Math.min(w, h) * 0.4
-      size = Math.round(R * 0.4)
-    }
-    resize()
-    const ro = new ResizeObserver(resize); ro.observe(el)
-    const cp = Math.cos(pitch), sp = Math.sin(pitch)
+    const pitch = -12, rad = Math.PI / 180
+    let yaw = 20, raf = 0
     const frame = () => {
-      yaw += speed
-      const cy = Math.cos(yaw), sy = Math.sin(yaw)
-      items.forEach(({ p }, i) => {
+      if (!reduce) yaw = (yaw + 0.08) % 360
+      if (ball.current) ball.current.style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg)`
+      GLOBE.forEach(({ lat, lon }, i) => {
         const t = tiles.current[i]; if (!t) return
-        const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy
-        const y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp
-        const x = x1 * R, y = y2 * R, z = z2 * R
-        const depth = (z2 + 1) / 2
-        const rotY = Math.atan2(x1, z2) * 180 / Math.PI, rotX = -Math.asin(Math.max(-1, Math.min(1, y2))) * 180 / Math.PI
-        t.style.width = t.style.height = size + 'px'
-        t.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, ${z}px) rotateY(${rotY}deg) rotateX(${rotX}deg)`
-        t.style.opacity = String(Math.pow(Math.min(1, Math.max(0, (z2 - 0.22) / 0.4)), 1.2))
-        t.style.filter = depth < 0.72 ? `grayscale(${(0.72 - depth) * 3}) brightness(${0.6 + depth * 0.55})` : 'none'
+        // 1 = facing the viewer, 0 = on the edge: fade tiles as they turn away
+        const a = (lon + yaw) * rad, l = lat * rad, p = pitch * rad
+        const z = Math.cos(l) * Math.cos(a) * Math.cos(p) + Math.sin(l) * Math.sin(p)
+        const f = Math.min(1, Math.max(0, (z - 0.3) / 0.4))
+        t.style.opacity = String(f)
+        t.style.filter = `brightness(${0.4 + 0.42 * f})`
       })
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
-    return () => { cancelAnimationFrame(raf); ro.disconnect() }
-  }, [items])
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   return (
-    <div ref={wrap} className="pointer-events-none absolute inset-0 select-none" style={{ perspective: '1100px' }} aria-hidden="true">
-      <div className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
-        {items.map(({ c }, i) => (
+    <div ref={wrap} className="pointer-events-none absolute inset-0 select-none" style={{ perspective: `${Math.round(dims.R * 4.5)}px` }} aria-hidden="true">
+      <div ref={ball} className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
+        {GLOBE.map(({ c, lat, lon }, i) => (
           <div key={i} ref={el => { tiles.current[i] = el }}
-            className="absolute left-0 top-0 bg-white rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,.7)] p-1.5 grid place-items-center [backface-visibility:hidden]">
-            <ClubLogo c={c} size="sm" className="w-full h-full rounded-md" />
+            className="absolute bg-white rounded-[12%] overflow-hidden p-[7%] grid place-items-center [backface-visibility:hidden] shadow-[0_10px_24px_-10px_rgba(0,0,0,.9)]"
+            style={{ width: dims.tile, height: dims.tile, left: -dims.tile / 2, top: -dims.tile / 2, transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${dims.R}px)` }}>
+            <ClubLogo c={c} size="sm" className="w-full h-full" />
           </div>
         ))}
       </div>
@@ -692,19 +697,20 @@ function PortfolioHero() {
   return (
     <section className="relative bg-[#0b0909] text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
-      <div className="relative px-6 sm:px-10 md:px-14 pt-24 md:pt-28 pb-12 md:pb-16 max-w-[1400px] mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-4 lg:gap-10 items-center lg:min-h-[min(100svh,960px)]">
-        <div className="order-2 lg:order-1 relative z-10">
-          <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
-          <h1 className="mt-7 font-display text-[46px] sm:text-6xl xl:text-[76px] tracking-tight leading-[1.03]">Every finance club at the Moore School.</h1>
-          <p className="mt-6 font-display text-xl md:text-2xl text-white/60 tracking-tight max-w-lg">{CLUBS.length} clubs, funds and programs. One place to find yours.</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Browse all clubs <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
-            <a href={FS} className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg hover:bg-white/[0.06] transition-colors">Finance Scholars</a>
-          </div>
-        </div>
-        <div className="order-1 lg:order-2 relative aspect-square w-full max-w-[420px] sm:max-w-[520px] lg:max-w-[680px] mx-auto">
-          <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(115,0,10,.35),transparent_70%)] blur-2xl" />
+      <div className="relative h-[100svh] min-h-[640px] max-h-[1000px] flex items-center justify-center overflow-hidden">
+        <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[min(150vw,92svh,980px)] sm:w-[min(110vw,92svh,980px)]">
+          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(115,0,10,.35),transparent_70%)] blur-2xl" />
           <LogoSphere />
+        </div>
+        <div className="pointer-events-none absolute inset-0 hidden sm:block bg-[radial-gradient(ellipse_46%_30%_at_50%_52%,rgba(11,9,9,.9),rgba(11,9,9,.6)_55%,transparent_85%)]" />
+        <div className="pointer-events-none absolute inset-0 sm:hidden bg-[radial-gradient(ellipse_80%_32%_at_50%_52%,rgba(11,9,9,.92),rgba(11,9,9,.7)_60%,transparent_95%)]" />
+        <div className="relative text-center px-6 pt-10">
+          <div className="flex items-center justify-center gap-3 text-sm text-white/70"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business<span className="w-8 h-px bg-garnet" /></div>
+          <h1 className="mt-6 font-display text-[44px] sm:text-6xl xl:text-[80px] tracking-tight leading-[1.03] max-w-4xl mx-auto [text-shadow:0_4px_30px_rgba(0,0,0,.6)]">Every finance club at the Moore School.</h1>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Browse all clubs <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+            <a href={FS} className="px-6 py-3.5 border border-white/25 text-white text-sm font-medium rounded-lg bg-[#0b0909]/60 backdrop-blur-sm hover:bg-[#0b0909]/80 transition-colors">Finance Scholars</a>
+          </div>
         </div>
       </div>
       <div className="relative bg-white text-ink border-t border-gray-200">
@@ -969,11 +975,11 @@ const useRoute = () => {
 }
 
 let introSeen = false
-function Intro({ ready }: { ready: boolean }) {
+function Intro({ ready, scholars = typeof location !== 'undefined' && location.hash.startsWith('#/finance-scholars'), force = false, minMs = 1500 }: { ready: boolean; scholars?: boolean; force?: boolean; minMs?: number }) {
   const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  const [phase, setPhase] = useState<'show' | 'out' | 'gone'>(() => introSeen || reduce ? 'gone' : 'show')
+  const [phase, setPhase] = useState<'show' | 'out' | 'gone'>(() => (introSeen && !force) || reduce ? 'gone' : 'show')
   const [minDone, setMinDone] = useState(false)
-  useEffect(() => { const t = setTimeout(() => setMinDone(true), 1500); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(() => setMinDone(true), minMs); return () => clearTimeout(t) }, [minMs])
   useEffect(() => {
     if (phase !== 'show' || !ready || !minDone) return
     introSeen = true
@@ -990,7 +996,9 @@ function Intro({ ready }: { ready: boolean }) {
     <div aria-hidden="true" className={`fixed inset-0 z-[100] grid place-items-center bg-[#0b0909] transition-opacity duration-[900ms] ease-out ${phase === 'out' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(115,0,10,.35),transparent_60%)]" />
       <div className={`relative flex flex-col items-center transition-transform duration-[900ms] ease-out ${phase === 'out' ? 'scale-[1.04]' : 'scale-100'}`}>
-        <div className="intro-logo scale-[1.6] sm:scale-[2]"><Wordmark dark /></div>
+        {scholars
+          ? <img src="logo-white.png" alt="" className="intro-logo w-[min(320px,62vw)] h-auto" />
+          : <div className="intro-logo scale-[1.6] sm:scale-[2]"><Wordmark dark /></div>}
         <div className="intro-line mt-8 h-px bg-white/35" />
       </div>
     </div>
@@ -1003,6 +1011,13 @@ function Site({ onReady }: { onReady: () => void }) {
   const [dim, setDim] = useState(false)
   const [open, setOpen] = useState<Person | null>(null)
   const route = useRoute()
+  const [fsIntro, setFsIntro] = useState(0)
+  const prevRoute = useRef(route)
+  useEffect(() => {
+    const was = prevRoute.current.startsWith('/finance-scholars'), now = route.startsWith('/finance-scholars')
+    if (now && !was) setFsIntro(k => k + 1)
+    prevRoute.current = route
+  }, [route])
   useEffect(() => { fetch('data.json').then(r => r.json()).then(d => { setData(d); onReady() }) }, [])
   useEffect(() => {
     const on = () => { setScrolled(window.scrollY > (route === '/' || route === '/finance-scholars' ? window.innerHeight * 0.95 : 220)); setDim(window.scrollY > 20) }
@@ -1033,6 +1048,7 @@ function Site({ onReady }: { onReady: () => void }) {
       <main key={route}>{page}</main>
       {scholarsMode ? <Footer /> : <PortfolioFooter />}
       <Profile p={open} onClose={() => setOpen(null)} />
+      {fsIntro > 0 && <Intro key={fsIntro} ready scholars force minMs={1100} />}
     </div>
   )
 }
