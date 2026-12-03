@@ -84,7 +84,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
       <div className="flex items-center gap-3 sm:gap-4">
         {scholarsMode ? (
           <>
-            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /><span className="hidden sm:inline">Moore Finance </span>Portfolio</a>
+            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /><span><span className="hidden sm:inline">Moore Finance </span>Portfolio</span></a>
             <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
             <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
