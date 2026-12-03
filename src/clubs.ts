@@ -64,17 +64,17 @@ export const CLUBS: Club[] = [
   },
   {
     slug: 'smif', name: 'Student Managed Investment Fund', short: 'SMIF', category: 'Programs',
-    tagline: 'A for-credit course where students run a real seven-figure portfolio.',
+    tagline: 'A for-credit course where students run a $2M+ portfolio.',
     overview: [
-      'FINA 472 is offered each semester by the finance department in partnership with the Business Partnership Foundation. Students act as the fund’s analysts and class captains, pitching and managing positions in a portfolio of roughly $1.5 million.',
-      'Admission is by application and interview, and Carolina Finance Scholars get preferred access.',
+      'Running since 1999, SMIF puts students in charge of real capital, now more than $2 million under management. Students research, pitch and manage positions as cross-functional teams in the Moore School trading lab, with Bloomberg terminals and institutional-grade tools.',
+      'The fund is run through the finance department in partnership with the Business Partnership Foundation. Admission is by application, and Carolina Finance Scholars get preferred access.',
     ],
     focus: ['Portfolio management', 'Equity research', 'Real capital'],
-    join: 'Apply through the finance department the semester before you plan to enroll.',
+    join: 'Applications for the next class closed November 18. Watch the SMIF site for the next round.',
     board: [],
-    boardSource: 'Faculty-led course; class captains are chosen each semester',
-    primary: { label: 'Read about SMIF', href: 'https://sc.edu/study/colleges_schools/moore/about/press_room/news_and_announcements/2024/financebpf.php' },
-    links: [],
+    boardSource: 'Faculty-led course; student leadership is not listed publicly',
+    primary: { label: 'Visit SMIF', href: 'https://www.uofscsmif.com' },
+    links: [{ label: 'Moore School feature', href: 'https://sc.edu/study/colleges_schools/moore/about/press_room/news_and_announcements/2024/financebpf.php' }],
   },
 
   /* ---------------- Investment funds ---------------- */
