@@ -632,7 +632,7 @@ const GLOBE = (() => {
   const out: { c: Club; lat: number; lon: number }[] = []
   const withLogo = CLUBS.filter(c => c.logo)
   let k = 0
-  for (let lat = -80; lat <= 80; lat += GLOBE_STEP) {
+  for (let lat = -60; lat <= 80; lat += GLOBE_STEP) { // no tiles on the top pole
     const n = Math.max(4, Math.round((360 * Math.cos(lat * Math.PI / 180)) / GLOBE_STEP))
     for (let j = 0; j < n; j++) out.push({ c: withLogo[(k++ * 7) % withLogo.length], lat, lon: (360 / n) * j + (lat / GLOBE_STEP) * 9 })
   }
