@@ -17,6 +17,7 @@ export type Club = {
   email?: string
   internal?: string
   logo?: string
+  logoBg?: string
 }
 
 export const CATEGORIES = ['Programs', 'Investment funds', 'Finance clubs', 'Real estate & insurance', 'Consulting & business'] as const
@@ -581,4 +582,13 @@ const LOGO_IDS: Record<string, string> = {
  "wibc": "c3264f20-2ae9-4134-9fb5-b901e1d70892f83b1df4-c0d6-4ab3-b949-955debfc7114.PNG"
 }
 const LOCAL: Record<string, string> = { 'finance-scholars': 'clubs/finance-scholars.jpg', smif: 'clubs/smif.jpg' }
-for (const c of CLUBS) c.logo = LOCAL[c.slug] ?? (LOGO_IDS[c.slug] ? CDN + LOGO_IDS[c.slug] + '?preset=med-sq' : undefined)
+for (const c of CLUBS) c.logo = LOCAL[c.slug] ?? (LOGO_IDS[c.slug] ? CDN + LOGO_IDS[c.slug] + '?preset=large-sq' : undefined)
+
+/* Background colour of each logo image, sampled from its edges, so a logo can sit
+   inside a padded tile with no visible seam. */
+const LOGO_BG: Record<string, string> = {
+  'finance-scholars': '#000', smif: '#000', 'garnet-fund': '#000', 'quant-fund': '#000', 'phi-gamma-nu': '#000',
+  cows: 'rgb(5,3,4)', gaig: 'rgb(102,21,20)', 'carolina-wealth-initiative': 'rgb(70,9,16)', ges: 'rgb(144,31,33)',
+  'alpha-kappa-psi': 'rgb(6,31,62)', 'delta-sigma-pi': 'rgb(90,13,13)', 'phi-chi-theta': 'rgb(183,183,183)',
+}
+for (const c of CLUBS) c.logoBg = LOGO_BG[c.slug] ?? '#fff'

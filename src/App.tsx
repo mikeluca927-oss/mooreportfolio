@@ -695,9 +695,9 @@ function LogoSphere() {
       <div ref={ball} className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
         {GLOBE.map(({ c, lat, lon }, i) => (
           <div key={i} ref={el => { tiles.current[i] = el }}
-            className="absolute bg-[#161212] rounded-[12%] overflow-hidden grid place-items-center [backface-visibility:hidden] shadow-[0_10px_24px_-10px_rgba(0,0,0,.9)] ring-1 ring-white/10"
-            style={{ width: dims.tile, height: dims.tile, left: -dims.tile / 2, top: -dims.tile / 2, transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${dims.R}px)` }}>
-            <ClubLogo c={c} size="sm" eager className="w-full h-full !object-cover" />
+            className="absolute rounded-[12%] overflow-hidden grid place-items-center p-[9%] [backface-visibility:hidden] shadow-[0_10px_24px_-10px_rgba(0,0,0,.9)] ring-1 ring-white/10"
+            style={{ background: c.logoBg, width: dims.tile, height: dims.tile, left: -dims.tile / 2, top: -dims.tile / 2, transform: `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${dims.R}px)` }}>
+            <ClubLogo c={c} size="sm" eager className="w-full h-full" />
           </div>
         ))}
       </div>
@@ -744,7 +744,7 @@ function ClubCard({ c, i = 0 }: { c: Club; i?: number }) {
   return (
     <a href={clubHref(c)} className="group rise bg-white border border-gray-200 hover:border-gray-400 hover:shadow-sm transition-all duration-200 p-6 flex flex-col min-h-[250px]" style={{ animationDelay: `${Math.min(i * 25, 400)}ms` }}>
       <div className="flex items-start justify-between gap-4">
-        <div className="w-14 h-14 flex-none bg-white border border-gray-100 rounded-lg p-1.5 grid place-items-center"><ClubLogo c={c} size="sm" className="w-full h-full grayscale group-hover:grayscale-0 transition-[filter] duration-300" /></div>
+        <div className="w-14 h-14 flex-none border border-gray-100 rounded-lg p-1.5 grid place-items-center" style={{ background: c.logoBg }}><ClubLogo c={c} size="sm" className="w-full h-full grayscale group-hover:grayscale-0 transition-[filter] duration-300" /></div>
         <span className="text-[11px] font-medium rounded-full px-2.5 py-1 bg-mist text-ink/60 whitespace-nowrap">{c.category}</span>
       </div>
       <h3 className="mt-5 font-display text-2xl tracking-tight leading-tight">{c.name}</h3>
@@ -808,7 +808,7 @@ function PortfolioHome({ data }: { data: Data }) {
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
                     {list.map(c => (
                       <a key={c.slug} href={clubHref(c)} className="group flex items-center gap-3.5">
-                        <div className="w-11 h-11 flex-none bg-white rounded-lg p-1 grid place-items-center"><ClubLogo c={c} size="sm" className="w-full h-full grayscale group-hover:grayscale-0 transition-[filter]" /></div>
+                        <div className="w-11 h-11 flex-none rounded-lg p-1 grid place-items-center" style={{ background: c.logoBg }}><ClubLogo c={c} size="sm" className="w-full h-full grayscale group-hover:grayscale-0 transition-[filter]" /></div>
                         <div className="min-w-0">
                           <div className="font-medium leading-tight group-hover:underline underline-offset-2">{c.name}</div>
                           <div className="text-[13px] text-ink/55 truncate">{c.focus.join(' · ')}</div>
@@ -882,7 +882,7 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
         <div className="relative px-6 sm:px-10 md:px-14 pt-32 pb-14 md:pt-40 md:pb-20 max-w-[1400px] mx-auto">
           <a href="#/clubs" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"><ArrowLeft className="w-4 h-4" /> All clubs</a>
           <div className="mt-8 flex flex-col md:flex-row md:items-end gap-8 md:gap-10">
-            <div className="w-28 h-28 md:w-36 md:h-36 flex-none bg-white rounded-2xl p-3 shadow-2xl grid place-items-center"><ClubLogo c={c} size="lg" className="w-full h-full rounded-lg" /></div>
+            <div className="w-28 h-28 md:w-36 md:h-36 flex-none rounded-2xl p-3 shadow-2xl grid place-items-center" style={{ background: c.logoBg }}><ClubLogo c={c} size="lg" className="w-full h-full rounded-lg" /></div>
             <div className="min-w-0">
               <div className="text-[13px] font-medium text-white/60">{c.category}{c.short ? ` · ${c.short}` : ''}</div>
               <h1 className="mt-2 font-display text-4xl sm:text-5xl md:text-6xl tracking-tighter leading-[1.05]">{c.name}</h1>
