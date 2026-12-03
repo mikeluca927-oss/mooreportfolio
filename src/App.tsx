@@ -629,12 +629,25 @@ function ClubLogo({ c, className = '', size = 'md', eager = false }: { c: Club; 
 /* ---------- Rotating globe of club logos (decorative) ---------- */
 const GLOBE_STEP = 20 // degrees between rows and columns
 const GLOBE = (() => {
+  // one entry per distinct logo image (e.g. CFIA and FFA share a logo)
+  const pool = [...new Map(CLUBS.filter(c => c.logo).map(c => [c.logo, c])).values()]
   const out: { c: Club; lat: number; lon: number }[] = []
-  const withLogo = CLUBS.filter(c => c.logo)
   let k = 0
+  const near = (a: number, b: number) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); return d < GLOBE_STEP * 1.6 }
   for (let lat = -60; lat <= 80; lat += GLOBE_STEP) { // no tiles on the top pole
     const n = Math.max(4, Math.round((360 * Math.cos(lat * Math.PI / 180)) / GLOBE_STEP))
-    for (let j = 0; j < n; j++) out.push({ c: withLogo[(k++ * 7) % withLogo.length], lat, lon: (360 / n) * j + (lat / GLOBE_STEP) * 9 })
+    const row: { c: Club; lat: number; lon: number }[] = []
+    for (let j = 0; j < n; j++) {
+      const lon = (360 / n) * j + (lat / GLOBE_STEP) * 9
+      // logos already used by touching tiles: this row and the row above
+      const taken = new Set([...row.filter(t => near(t.lon, lon)), ...out.filter(t => t.lat === lat - GLOBE_STEP && near(t.lon, lon))].map(t => t.c.logo))
+      if (j === n - 1 && row[0]) taken.add(row[0].c.logo) // row wraps around
+      let c = pool[k % pool.length], tries = 0
+      while (taken.has(c.logo) && tries++ < pool.length) c = pool[++k % pool.length]
+      k += 7
+      row.push({ c, lat, lon })
+    }
+    out.push(...row)
   }
   return out
 })()
