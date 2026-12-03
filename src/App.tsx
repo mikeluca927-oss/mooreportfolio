@@ -632,7 +632,7 @@ function LogoSphere() {
   const tiles = useRef<(HTMLAnchorElement | null)[]>([])
   const [hover, setHover] = useState<Club | null>(null)
   const items = useMemo(() => {
-    const list = [...CLUBS, ...CLUBS.filter(c => c.logo), ...CLUBS.filter(c => c.logo).slice(0, 8)]
+    const list = [...CLUBS, ...CLUBS.filter(c => c.logo).slice(0, 13)]
     const n = list.length, golden = Math.PI * (3 - Math.sqrt(5))
     return list.map((c, i) => {
       const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), t = golden * i
@@ -643,21 +643,20 @@ function LogoSphere() {
   useEffect(() => {
     const el = wrap.current; if (!el) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let yaw = 0.6, pitch = -0.18, vel = reduce ? 0 : 0.0016, raf = 0, R = 300, size = 92, W = 1, H = 1
-    let drag: { x: number; y: number; yaw: number; pitch: number; t: number } | null = null
-    let tx = 0, ty = 0
+    const speed = reduce ? 0 : 0.0018, pitch = -0.2
+    let yaw = 0.6, raf = 0, R = 300, size = 120, W = 1, H = 1
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight
       W = w; H = h
-      R = w < 640 ? Math.min(w * 0.62, h * 0.36) : Math.min(w * 0.44, h * 0.4, 440)
-      size = w < 640 ? 50 : w < 1024 ? 74 : 92
+      R = w < 640 ? Math.min(w * 0.6, h * 0.36) : Math.min(w * 0.4, h * 0.35, 400)
+      size = w < 640 ? 66 : w < 1024 ? 100 : 128
     }
     resize()
     const ro = new ResizeObserver(resize); ro.observe(el)
+    const cp = Math.cos(pitch), sp = Math.sin(pitch)
     const frame = () => {
-      if (!drag) { yaw += vel; vel += ((reduce ? 0 : 0.0016) - vel) * 0.02 }
-      const py = pitch + ty * 0.25, yw = yaw + tx * 0.25
-      const cy = Math.cos(yw), sy = Math.sin(yw), cp = Math.cos(py), sp = Math.sin(py)
+      yaw += speed
+      const cy = Math.cos(yaw), sy = Math.sin(yaw)
       items.forEach(({ p }, i) => {
         const t = tiles.current[i]; if (!t) return
         const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy
@@ -668,38 +667,25 @@ function LogoSphere() {
         t.style.width = t.style.height = size + 'px'
         t.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, ${z}px) rotateY(${rotY}deg) rotateX(${rotX}deg)`
         // keep the headline readable: front tiles crossing the center fade and blur
-        const d = W < 640 ? Math.hypot(x / (W * 0.42), y / (H * 0.3)) : Math.hypot(x / (W * 0.34), y / (H * 0.24))
+        const d = W < 640 ? Math.hypot(x / (W * 0.42), y / (H * 0.3)) : Math.hypot(x / (W * 0.33), y / (H * 0.24))
         const clear = z2 > 0 ? Math.min(1, Math.max(0, (d - 0.55) / 0.5)) : 1
-        t.style.opacity = String((0.08 + Math.pow(depth, 1.6) * 0.92) * (0.12 + 0.88 * clear))
-        t.style.filter = depth < 0.55 ? `grayscale(1) brightness(${0.5 + depth * 0.6})` : clear < 1 ? `blur(${(1 - clear) * 3}px)` : 'none'
+        t.style.opacity = String((0.1 + Math.pow(depth, 1.4) * 0.9) * (0.12 + 0.88 * clear))
+        t.style.filter = depth < 0.5 ? `grayscale(1) brightness(${0.5 + depth * 0.6})` : clear < 1 ? `blur(${(1 - clear) * 3}px)` : 'none'
         t.style.pointerEvents = z2 > 0.15 && clear > 0.6 ? 'auto' : 'none'
       })
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
-    const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, t: e.timeStamp }; el.setPointerCapture(e.pointerId) }
-    const move = (e: PointerEvent) => {
-      const b = el.getBoundingClientRect()
-      tx = ((e.clientX - b.left) / b.width - 0.5); ty = -((e.clientY - b.top) / b.height - 0.5)
-      if (!drag) return
-      const nyaw = drag.yaw + (e.clientX - drag.x) * 0.005
-      vel = (nyaw - yaw); yaw = nyaw
-      pitch = Math.max(-0.9, Math.min(0.9, drag.pitch - (e.clientY - drag.y) * 0.004))
-    }
-    const up = (e: PointerEvent) => { if (drag && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) el.dataset.dragged = '1'; drag = null; vel = Math.max(-0.04, Math.min(0.04, vel)) }
-    const leave = () => { tx = 0; ty = 0 }
-    el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointerleave', leave) }
+    return () => { cancelAnimationFrame(raf); ro.disconnect() }
   }, [items])
 
   return (
-    <div ref={wrap} className="absolute inset-0 cursor-grab active:cursor-grabbing select-none touch-pan-y" style={{ perspective: '1400px' }} aria-hidden="true">
+    <div ref={wrap} className="absolute inset-0 select-none" style={{ perspective: '1100px' }} aria-hidden="true">
       <div className="absolute left-1/2 top-1/2" style={{ transformStyle: 'preserve-3d' }}>
         {items.map(({ c }, i) => (
           <a key={i} ref={el => { tiles.current[i] = el }} href={clubHref(c)} tabIndex={-1}
-            onClick={e => { const w = wrap.current; if (w?.dataset.dragged) { e.preventDefault(); delete w.dataset.dragged } }}
             onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)}
-            className="absolute left-0 top-0 bg-white rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,.7)] p-2.5 grid place-items-center [backface-visibility:hidden] transition-[box-shadow] duration-200 hover:ring-2 hover:ring-garnet">
+            className="absolute left-0 top-0 bg-white rounded-xl shadow-[0_20px_40px_-12px_rgba(0,0,0,.7)] p-1.5 grid place-items-center [backface-visibility:hidden] transition-[box-shadow] duration-200 hover:ring-2 hover:ring-garnet">
             <ClubLogo c={c} size="sm" className="w-full h-full rounded-md" />
           </a>
         ))}
@@ -728,7 +714,6 @@ function PortfolioHero() {
             <a href={FS} className="px-6 py-3.5 border border-white/20 text-white text-sm font-medium rounded-lg bg-[#0b0909]/40 backdrop-blur-sm hover:bg-white/[0.06] transition-colors">Finance Scholars</a>
           </div>
         </div>
-        <div className="pointer-events-none absolute left-6 sm:left-10 md:left-14 bottom-8 md:bottom-10 hidden md:block text-[12px] text-white/40">Drag to spin. Click a logo to open the club.</div>
       </div>
       <div className="relative bg-white text-ink border-t border-gray-200">
         <div className="px-6 sm:px-10 md:px-14 py-6 max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-y-4">
