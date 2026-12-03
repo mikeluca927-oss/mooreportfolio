@@ -70,7 +70,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
     <div aria-hidden={!open} className={`${scholarsMode ? 'xl:hidden' : 'lg:hidden'} fixed inset-0 z-40 bg-[#0b0909] text-white transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
       <div className="relative h-full flex flex-col px-6 pt-28 pb-10 overflow-y-auto">
-        {scholarsMode && <a href="#/" className="mb-4 text-sm text-white/60 inline-flex items-center gap-2"><ArrowLeft className="w-4 h-4" /> Moore Finance Portfolio</a>}
+        {scholarsMode && <a href="#/" onClick={() => setOpen(false)} className="mb-6 flex items-center justify-center gap-3 py-3.5 rounded-lg border border-white/20 text-white font-medium"><img src="mark-white.png" alt="" className="h-6 w-auto" />Back to Moore Finance Portfolio</a>}
         <div className="flex flex-col">
           {pages.map(([l, h], i) => (
             <a key={h} href={h} onClick={() => setOpen(false)} style={{ transitionDelay: open ? `${80 + i * 45}ms` : '0ms' }}
@@ -84,7 +84,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
       <div className="flex items-center gap-3 sm:gap-4">
         {scholarsMode ? (
           <>
-            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><span><span className="hidden sm:inline">Moore Finance </span>Portfolio</span></a>
+            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><span>Moore Finance Portfolio</span></a>
             <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
             <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
