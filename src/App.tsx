@@ -826,11 +826,11 @@ function PortfolioHome({ data }: { data: Data }) {
   )
 }
 
-const PINNED = ['finance-scholars', 'freshman-finance-academy', 'smif', 'carolina-fund', 'garnet-fund', 'cfia', 'alpha-kappa-psi', 'delta-sigma-pi', 'gamecock-consulting']
-// the nine pinned clubs always come first, each group shuffled once per page load
+const PINNED = ['finance-scholars', 'freshman-finance-academy', 'garnet-fund', 'carolina-fund', 'cfia', 'smif', 'gamecock-consulting', 'alpha-kappa-psi', 'delta-sigma-pi']
+// the nine pinned clubs come first in this exact order; everyone else is shuffled once per page load
 const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 const PORTFOLIO_ORDER = [
-  ...shuffle(CLUBS.filter(c => PINNED.includes(c.slug))),
+  ...PINNED.map(slug => CLUBS.find(c => c.slug === slug)!),
   ...shuffle(CLUBS.filter(c => !PINNED.includes(c.slug))),
 ]
 
