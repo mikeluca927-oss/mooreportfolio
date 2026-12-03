@@ -582,7 +582,7 @@ function Home({ data }: { data: Data }) {
       <Hero data={data} />
       <section className="px-6 sm:px-10 md:px-14 py-20 md:py-28 max-w-[1400px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div><h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">Featured scholars</h2><p className="mt-3 text-ink/60">Top placements from the Class of 2028.</p></div>
+          <div><h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05]">Featured scholars</h2><p className="mt-3 text-ink/60">Featured placements from the Class of 2028.</p></div>
           <a href="#/finance-scholars/scholars" className="group inline-flex items-center gap-2 text-sm font-medium">See all {data.scholars.length} scholars <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" /></a>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
