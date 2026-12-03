@@ -86,7 +86,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
           <>
             <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /><span><span className="hidden sm:inline">Moore Finance </span>Portfolio</span></a>
             <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
-            <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
+            <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
         ) : (
           <a href="#/" aria-label="Moore Finance Portfolio home"><Wordmark dark={dark} /></a>
@@ -711,12 +711,12 @@ function PortfolioHero() {
     <section className="relative bg-[#0b0909] text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
       <div className="relative h-[100svh] min-h-[640px] max-h-[1000px] flex items-center justify-center overflow-hidden">
-        <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[min(150vw,92svh,980px)] sm:w-[min(110vw,92svh,980px)]">
+        <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[min(92vw,70svh)] sm:w-[min(110vw,92svh,980px)]">
           <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(115,0,10,.35),transparent_70%)] blur-2xl" />
           <LogoSphere />
         </div>
         <div className="pointer-events-none absolute inset-0 hidden sm:block bg-[radial-gradient(ellipse_46%_30%_at_50%_52%,rgba(11,9,9,.9),rgba(11,9,9,.6)_55%,transparent_85%)]" />
-        <div className="pointer-events-none absolute inset-0 sm:hidden bg-[radial-gradient(ellipse_80%_32%_at_50%_52%,rgba(11,9,9,.92),rgba(11,9,9,.7)_60%,transparent_95%)]" />
+        <div className="pointer-events-none absolute inset-0 sm:hidden bg-[radial-gradient(ellipse_62%_20%_at_50%_50%,rgba(11,9,9,.8),rgba(11,9,9,.45)_60%,transparent_100%)]" />
         <div className="relative text-center px-6 pt-10">
           <div className="flex items-center justify-center gap-3 text-sm text-white/70"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business<span className="w-8 h-px bg-garnet" /></div>
           <h1 className="mt-6 font-display text-[44px] sm:text-6xl xl:text-[80px] tracking-tight leading-[1.03] max-w-4xl mx-auto [text-shadow:0_4px_30px_rgba(0,0,0,.6)]">Every finance club at the Moore School.</h1>
@@ -826,7 +826,7 @@ function PortfolioHome({ data }: { data: Data }) {
   )
 }
 
-const PINNED = ['finance-scholars', 'freshman-finance-academy', 'garnet-fund', 'carolina-fund', 'cfia', 'smif', 'gamecock-consulting', 'alpha-kappa-psi', 'delta-sigma-pi']
+const PINNED = ['finance-scholars', 'freshman-finance-academy', 'garnet-fund', 'carolina-fund', 'cfia', 'smif', 'gamecock-consulting', 'alpha-kappa-psi', 'delta-sigma-pi', 'sigma-omega-upsilon', 'cif']
 // the nine pinned clubs come first in this exact order; everyone else is shuffled once per page load
 const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 const PORTFOLIO_ORDER = [
