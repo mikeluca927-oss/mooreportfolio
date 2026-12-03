@@ -36,7 +36,7 @@ function Photo({ p, className = '' }: { p: Person; className?: string }) {
 
 const FS = '#/finance-scholars'
 const SCHOLAR_PAGES = [['Overview', FS], ['Scholars', FS + '/scholars'], ['Alumni', FS + '/alumni'], ['Program', FS + '/program'], ['Placements', FS + '/placements']] as const
-const PORTFOLIO_PAGES = [['Home', '#/'], ['Clubs', '#/clubs'], ['Finance Scholars', FS]] as const
+const PORTFOLIO_PAGES = [['Home', '#/'], ['The Portfolio', '#/clubs'], ['Finance Scholars', FS]] as const
 
 function Wordmark({ dark }: { dark: boolean }) {
   return (
@@ -64,7 +64,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
     if (r === '/finance-scholars') return scholarsMode ? route === '/finance-scholars' : false
     return route === r
   }
-  const cta = scholarsMode ? ['How to apply', FS + '/apply'] : ['Browse clubs', '#/clubs']
+  const cta = scholarsMode ? ['How to apply', FS + '/apply'] : ['Explore the Portfolio', '#/clubs']
   return (
     <>
     <div aria-hidden={!open} className={`md:hidden fixed inset-0 z-40 bg-[#0b0909] text-white transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -721,7 +721,7 @@ function PortfolioHero() {
           <div className="flex items-center justify-center gap-3 text-sm text-white/70"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business<span className="w-8 h-px bg-garnet" /></div>
           <h1 className="mt-6 font-display text-[44px] sm:text-6xl xl:text-[80px] tracking-tight leading-[1.03] max-w-4xl mx-auto [text-shadow:0_4px_30px_rgba(0,0,0,.6)]">Every finance club at the Moore School.</h1>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Browse all clubs <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
+            <a href="#/clubs" className="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-ink text-sm font-medium rounded-lg hover:bg-white/90 transition-colors">Explore the Portfolio <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></a>
             <a href={FS} className="px-6 py-3.5 border border-white/25 text-white text-sm font-medium rounded-lg bg-[#0b0909]/60 backdrop-blur-sm hover:bg-[#0b0909]/80 transition-colors">Finance Scholars</a>
           </div>
         </div>
@@ -880,7 +880,7 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(115,0,10,.45),transparent_60%)]" />
         <img src="gc-white.png" alt="" aria-hidden="true" className="absolute -right-16 -bottom-24 w-[520px] opacity-[0.05] pointer-events-none" />
         <div className="relative px-6 sm:px-10 md:px-14 pt-32 pb-14 md:pt-40 md:pb-20 max-w-[1400px] mx-auto">
-          <a href="#/clubs" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"><ArrowLeft className="w-4 h-4" /> All clubs</a>
+          <a href="#/clubs" className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors"><ArrowLeft className="w-4 h-4" /> The Portfolio</a>
           <div className="mt-8 flex flex-col md:flex-row md:items-end gap-8 md:gap-10">
             <div className="w-28 h-28 md:w-36 md:h-36 flex-none rounded-2xl p-3 shadow-2xl grid place-items-center" style={{ background: c.logoBg }}><ClubLogo c={c} size="lg" className="w-full h-full rounded-lg" /></div>
             <div className="min-w-0">
@@ -970,7 +970,7 @@ function PortfolioFooter() {
           ))}
           <div className="space-y-2.5">
             <div className="text-white font-medium mb-3">Site</div>
-            <a href="#/clubs" className="block hover:text-white transition-colors">All clubs</a>
+            <a href="#/clubs" className="block hover:text-white transition-colors">The Portfolio</a>
             <a href={FS} className="block hover:text-white transition-colors">Finance Scholars</a>
             <a href="https://garnetgate.sa.sc.edu/organizations" target="_blank" rel="noopener" className="block hover:text-white transition-colors">Garnet Gate</a>
           </div>
