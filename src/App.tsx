@@ -827,12 +827,12 @@ function PortfolioHome({ data }: { data: Data }) {
 }
 
 const PINNED = ['finance-scholars', 'freshman-finance-academy', 'smif', 'carolina-fund', 'garnet-fund', 'cfia', 'alpha-kappa-psi', 'delta-sigma-pi', 'gamecock-consulting']
-// pinned clubs first in this order, everyone else shuffled once per page load
-const PORTFOLIO_ORDER = (() => {
-  const rest = CLUBS.filter(c => !PINNED.includes(c.slug))
-  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]] }
-  return [...PINNED.map(s => CLUBS.find(c => c.slug === s)!), ...rest]
-})()
+// the nine pinned clubs always come first, each group shuffled once per page load
+const shuffle = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+const PORTFOLIO_ORDER = [
+  ...shuffle(CLUBS.filter(c => PINNED.includes(c.slug))),
+  ...shuffle(CLUBS.filter(c => !PINNED.includes(c.slug))),
+]
 
 function ClubsPage() {
   const initial = decodeURIComponent((location.hash.split('?c=')[1] || '')) as Category | ''
