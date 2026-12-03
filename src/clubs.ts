@@ -532,6 +532,29 @@ export const CLUBS: Club[] = [
     links: [{ label: 'Garnet Gate', href: gg('pgn') }],
   },
   {
+    slug: 'sigma-omega-upsilon', name: 'Sigma Omega Upsilon', short: 'ΣΩΥ', category: 'Consulting & business',
+    tagline: 'USC’s international business fraternity.',
+    overview: [
+      'The first international business fraternity at USC. Sigma Omega Upsilon builds professional, social, cultural and philanthropic development around a global network, and pushes members to be open-minded and culturally aware.',
+      'Brothers get professional development, recruiting support and a network that reaches across industries and countries.',
+    ],
+    focus: ['Professional fraternity', 'International business', 'Leadership'],
+    meets: 'Tuesdays, 7:30 pm, Moore School',
+    board: [
+      { name: 'Reagan Ward', role: 'Chief Executive Officer' },
+      { name: 'Sophia Kistner', role: 'Chief Operating Officer' },
+      { name: 'Nate Grabowski', role: 'Chief Financial Officer' },
+      { name: 'Caden Cibellis', role: 'Chief Development Officer' },
+      { name: 'Brooke Cole', role: 'Chief Communications Officer' },
+      { name: 'Riley Boson', role: 'Chief Programming Officer' },
+      { name: 'Erin Smith', role: 'Chief Human Resources Officer' },
+    ],
+    boardSource: GG,
+    primary: { label: 'Visit ΣΩΥ', href: 'http://uscsou.com/' },
+    links: [{ label: 'Instagram', href: 'https://www.instagram.com/usc.sou/' }, { label: 'LinkedIn', href: 'https://www.linkedin.com/company/usc-sou' }, { label: 'Garnet Gate', href: gg('usc-sou') }],
+    email: 'usc.sou@gmail.com',
+  },
+  {
     slug: 'beta-alpha-psi', name: 'Beta Alpha Psi', short: 'BAΨ', category: 'Consulting & business',
     tagline: 'Honor organization for accounting, finance and information systems.',
     overview: [
@@ -555,6 +578,7 @@ export const CLUBS: Club[] = [
 /* Club logos as published on Garnet Gate (hotlinked; replace with files in public/clubs/ to self-host). */
 const CDN = 'https://se-images.campuslabs.com/clink/images/'
 const LOGO_IDS: Record<string, string> = {
+ "sigma-omega-upsilon": "4969eff7-274a-4b90-9031-586f7c10736d4f1b97bc-06d3-4f72-8d0a-707f5360f7ba.jpg",
  "180dc": "868b7627-03ab-4faf-b6bb-fcd6dbdf6eb22c2155a3-d6dc-4e6a-8751-e33e1b1b5cc4.PNG",
  "alpha-kappa-psi": "55e847e7-61fa-461b-ba4f-bbcc4b18c6449ef0aeb7-929b-4e94-8577-95f699292a48.png",
  "beta-alpha-psi": "9aca3dab-5b78-4e5f-855e-4aa44292b33bb87af697-08e3-4e58-8315-52ac6db4c1af.png",
@@ -583,7 +607,7 @@ const LOGO_IDS: Record<string, string> = {
 }
 const LOCAL: Record<string, string> = { 'finance-scholars': 'clubs/finance-scholars.jpg', smif: 'clubs/smif.jpg' }
 // Garnet Gate's square crop cuts off logos that are not square, so use the original file for those
-const UNCROPPED = new Set(['carolina-fund', 'gwmc', 'delta-sigma-pi', 'rho-epsilon-iota', 'gamecock-consulting'])
+const UNCROPPED = new Set(['sigma-omega-upsilon', 'carolina-fund', 'gwmc', 'delta-sigma-pi', 'rho-epsilon-iota', 'gamecock-consulting'])
 for (const c of CLUBS) c.logo = LOCAL[c.slug] ?? (LOGO_IDS[c.slug] ? CDN + LOGO_IDS[c.slug] + (UNCROPPED.has(c.slug) ? '?preset=original' : '?preset=large-sq') : undefined)
 
 /* Background colour of each logo image, sampled from its edges, so a logo can sit
