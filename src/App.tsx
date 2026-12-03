@@ -85,6 +85,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
         {scholarsMode ? (
           <>
             <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><span>Moore Finance Portfolio</span></a>
+            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`sm:hidden -ml-2 w-10 h-10 grid place-items-center rounded-lg transition-colors ${dark ? 'text-white/60 hover:text-white' : 'text-ink/50 hover:text-ink'}`}><ArrowLeft className="w-5 h-5" /></a>
             <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
             <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center max-sm:absolute max-sm:left-1/2 max-sm:-translate-x-1/2"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
@@ -727,10 +728,10 @@ function PortfolioHero() {
         </div>
       </div>
       <div className="relative bg-white text-ink border-t border-gray-200">
-        <div className="px-6 sm:px-10 md:px-14 py-6 max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-6 gap-x-6 gap-y-5">
-          <a href="#/clubs" className="group">
+        <div className="px-6 sm:px-10 md:px-14 py-6 max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-7 gap-x-6 gap-y-5">
+          <a href="#/clubs" className="group col-span-2 md:col-span-1 flex md:block items-baseline gap-3 pb-4 md:pb-0 border-b md:border-0 border-gray-200">
             <div className="font-display text-3xl tracking-tight text-garnet">{CLUBS.length}</div>
-            <div className="text-[13px] text-ink/55">Total</div>
+            <div className="text-[13px] text-ink/55">Total clubs</div>
           </a>
           {counts.map(([k, n]) => (
             <a key={k} href={`#/clubs?c=${encodeURIComponent(k)}`} className="group">

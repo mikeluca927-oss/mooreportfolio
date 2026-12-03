@@ -20,7 +20,7 @@ export type Club = {
   logoBg?: string
 }
 
-export const CATEGORIES = ['Programs', 'Investment funds', 'Finance clubs', 'Real estate & insurance', 'Consulting & business'] as const
+export const CATEGORIES = ['Programs', 'Investment funds', 'Finance clubs', 'Fraternities', 'Real estate', 'Consulting & business'] as const
 export type Category = typeof CATEGORIES[number]
 
 const gg = (key: string) => `https://garnetgate.sa.sc.edu/organization/${key}`
@@ -313,9 +313,9 @@ export const CLUBS: Club[] = [
     links: [{ label: 'GroupMe', href: 'https://groupme.com/join_group/117913359/Usy8gs2J' }, { label: 'Garnet Gate', href: gg('gamecockeconomicssociety') }],
   },
 
-  /* ---------------- Real estate & insurance ---------------- */
+  /* ---------------- Real estate ---------------- */
   {
-    slug: 'score', name: 'South Carolina Organization of Real Estate', short: 'SCORE', category: 'Real estate & insurance',
+    slug: 'score', name: 'South Carolina Organization of Real Estate', short: 'SCORE', category: 'Real estate',
     tagline: 'The Moore School’s real estate club.',
     overview: [
       'SCORE connects students with real estate professionals and Moore School alumni through recruiter tours, case competitions, professional development and industry news. Students from every major are welcome, and there are no dues.',
@@ -335,7 +335,7 @@ export const CLUBS: Club[] = [
     email: 'score.uofsc@gmail.com',
   },
   {
-    slug: 'rho-epsilon-iota', name: 'Rho Epsilon Iota', short: 'REI', category: 'Real estate & insurance',
+    slug: 'rho-epsilon-iota', name: 'Rho Epsilon Iota', short: 'REI', category: 'Fraternities',
     tagline: 'The national professional real estate fraternity.',
     overview: [
       'REI bills itself as the country’s first professional real estate fraternity. The chapter offers speaker events, mentorship, workshops and introductions to real estate professionals across the industry.',
@@ -352,7 +352,7 @@ export const CLUBS: Club[] = [
     email: 'rhoepsiloniotasc@gmail.com',
   },
   {
-    slug: 'residential-real-estate', name: 'Residential Real Estate Club', category: 'Real estate & insurance',
+    slug: 'residential-real-estate', name: 'Residential Real Estate Club', category: 'Real estate',
     tagline: 'Careers in residential sales, brokerage and licensing.',
     overview: [
       'An introduction to the residential side of real estate: buying and selling homes, licensing, personal branding, and what agents and brokers do day to day. Open to all majors.',
@@ -364,7 +364,7 @@ export const CLUBS: Club[] = [
     links: [],
   },
   {
-    slug: 'gamma-iota-sigma', name: 'Gamma Iota Sigma', short: 'ΓΙΣ', category: 'Real estate & insurance',
+    slug: 'gamma-iota-sigma', name: 'Gamma Iota Sigma', short: 'ΓΙΣ', category: 'Fraternities',
     tagline: 'Insurance, risk management and actuarial science fraternity.',
     overview: [
       'The Lambda chapter of the international insurance, risk management and actuarial fraternity. Chapter meetings, off-campus networking and conferences connect members with insurers and brokers, with the goal of placing every member in an internship or full-time role.',
@@ -452,7 +452,7 @@ export const CLUBS: Club[] = [
     email: 'uscwibc@gmail.com',
   },
   {
-    slug: 'alpha-kappa-psi', name: 'Alpha Kappa Psi', short: 'AKΨ', category: 'Consulting & business',
+    slug: 'alpha-kappa-psi', name: 'Alpha Kappa Psi', short: 'AKΨ', category: 'Fraternities',
     tagline: 'Professional business fraternity, 100+ brothers.',
     overview: [
       'USC’s chapter first arrived in 1958 and was rechartered in 2007. Open to all majors, it focuses on leadership, networking and professional skills, and its brothers place across banking, consulting and industry.',
@@ -474,7 +474,7 @@ export const CLUBS: Club[] = [
     email: 'akpsipresident.by@gmail.com',
   },
   {
-    slug: 'delta-sigma-pi', name: 'Delta Sigma Pi', short: 'ΔΣΠ', category: 'Consulting & business',
+    slug: 'delta-sigma-pi', name: 'Delta Sigma Pi', short: 'ΔΣΠ', category: 'Fraternities',
     tagline: 'Co-ed professional business fraternity, founded at USC in 1929.',
     overview: [
       'The Beta Gamma chapter was founded on the Horseshoe in 1929. It is built on brotherhood, service and professionalism, with professional development, faculty and alumni connections, service projects and leadership roles.',
@@ -495,7 +495,7 @@ export const CLUBS: Club[] = [
     email: 'chapteroperations.betagamma@gmail.com',
   },
   {
-    slug: 'phi-chi-theta', name: 'Phi Chi Theta', short: 'ΦΧΘ', category: 'Consulting & business',
+    slug: 'phi-chi-theta', name: 'Phi Chi Theta', short: 'ΦΧΘ', category: 'Fraternities',
     tagline: 'Business fraternity with close ties to Moore faculty.',
     overview: [
       'Phi Chi Theta teaches practical business skills through workshops and speakers, and puts weight on connecting members with Moore School faculty. Corporate visits and recruiting trips round out the year.',
@@ -514,7 +514,7 @@ export const CLUBS: Club[] = [
     email: 'uscphichitheta@gmail.com',
   },
   {
-    slug: 'phi-gamma-nu', name: 'Phi Gamma Nu', short: 'ΦΓΝ', category: 'Consulting & business',
+    slug: 'phi-gamma-nu', name: 'Phi Gamma Nu', short: 'ΦΓΝ', category: 'Fraternities',
     tagline: 'Professional fraternity built on real-world projects.',
     overview: [
       'Phi Gamma Nu takes members from all majors and has them apply classroom skills to real projects, with an emphasis on giving back to their communities and industries.',
@@ -532,7 +532,7 @@ export const CLUBS: Club[] = [
     links: [{ label: 'Garnet Gate', href: gg('pgn') }],
   },
   {
-    slug: 'sigma-omega-upsilon', name: 'Sigma Omega Upsilon', short: 'ΣΩΥ', category: 'Consulting & business',
+    slug: 'sigma-omega-upsilon', name: 'Sigma Omega Upsilon', short: 'ΣΩΥ', category: 'Fraternities',
     tagline: 'USC’s international business fraternity.',
     overview: [
       'The first international business fraternity at USC. Sigma Omega Upsilon builds professional, social, cultural and philanthropic development around a global network, and pushes members to be open-minded and culturally aware.',
