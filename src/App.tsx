@@ -64,7 +64,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
     if (r === '/finance-scholars') return scholarsMode ? route === '/finance-scholars' : false
     return route === r
   }
-  const cta = scholarsMode ? ['How to apply', FS + '/apply'] : ['Explore the Portfolio', '#/clubs']
+  const cta = scholarsMode ? ['How to apply', FS + '/apply'] : null
   return (
     <>
     <div aria-hidden={!open} className={`md:hidden fixed inset-0 z-40 bg-[#0b0909] text-white transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -77,7 +77,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
               className={`py-3 border-b border-white/10 font-display text-[36px] leading-tight tracking-tight transition-all duration-500 ${open ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${isActive(h) ? 'text-white' : 'text-white/55'}`}>{l}</a>
           ))}
         </div>
-        <a href={cta[1]} onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">{cta[0]} <ArrowRight className="w-4 h-4" /></a>
+        {cta && <a href={cta[1]} onClick={() => setOpen(false)} className="mt-auto flex items-center justify-center gap-2 py-4 bg-white text-ink font-medium rounded-lg">{cta[0]} <ArrowRight className="w-4 h-4" /></a>}
       </div>
     </div>
     <nav className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 md:px-14 py-3 sm:py-3.5 flex items-center justify-between transition-colors duration-300 ${open ? '' : solid ? 'bg-white/90 backdrop-blur-md border-b border-gray-200' : dim ? 'bg-[#0b0909]/80 backdrop-blur-md border-b border-white/[0.06]' : ''}`}>
@@ -99,7 +99,7 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
         ))}
       </div>
       <div className="flex items-center gap-2">
-        <a href={cta[1]} className={`hidden sm:inline-block px-5 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 ${dark ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:bg-ink/90'}`}>{cta[0]}</a>
+        {cta && <a href={cta[1]} className={`hidden sm:inline-block px-5 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 ${dark ? 'bg-white text-ink hover:bg-white/90' : 'bg-ink text-white hover:bg-ink/90'}`}>{cta[0]}</a>}
         <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} className={`md:hidden relative -mr-2 w-11 h-11 grid place-items-center rounded-lg ${dark ? 'text-white' : 'text-ink'}`}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
         </button>
