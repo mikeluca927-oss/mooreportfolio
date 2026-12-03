@@ -81,10 +81,11 @@ function Nav({ solid, route, dim }: { solid: boolean; route: string; dim: boolea
       </div>
     </div>
     <nav className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 md:px-14 py-3 sm:py-3.5 flex items-center justify-between transition-colors duration-300 ${open ? '' : solid ? 'bg-white/90 backdrop-blur-md border-b border-gray-200' : dim ? 'bg-[#0b0909]/80 backdrop-blur-md border-b border-white/[0.06]' : ''}`}>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         {scholarsMode ? (
           <>
-            <a href="#/" aria-label="Back to Moore Finance Portfolio" title="Moore Finance Portfolio" className={`hidden sm:grid w-9 h-9 place-items-center rounded-lg transition-colors ${dark ? 'text-white/70 hover:text-white hover:bg-white/10' : 'text-ink/60 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4" /></a>
+            <a href="#/" aria-label="Back to Moore Finance Portfolio" className={`group inline-flex items-center gap-1.5 h-9 pl-2.5 pr-3.5 rounded-full text-[13px] font-medium border transition-colors ${dark ? 'border-white/20 text-white/80 hover:text-white hover:bg-white/10' : 'border-gray-300 text-ink/70 hover:text-ink hover:bg-mist'}`}><ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" /><span className="hidden sm:inline">Moore Finance </span>Portfolio</a>
+            <span className={`hidden sm:block w-px h-8 ${dark ? 'bg-white/15' : 'bg-gray-200'}`} />
             <a href={FS} aria-label="Carolina Finance Scholars" className="flex items-center"><img src={dark ? 'logo-white.png' : 'logo-black.png'} alt="Carolina Finance Scholars" className="h-11 sm:h-12 w-auto" /></a>
           </>
         ) : (
@@ -131,8 +132,8 @@ function StripLogo({ f }: { f: string }) {
   const src = LOGOS[f]
   if (!src) return null
   return src.includes('/li-')
-    ? <img src={src} alt={f} title={f} className="h-11 w-11 object-contain grayscale mix-blend-multiply opacity-70 hover:opacity-100 transition-opacity" />
-    : <img src={src} alt={f} title={f} className="h-7 w-auto max-w-[130px] object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" />
+    ? <img src={src} alt={f} title={f} className="h-11 w-11 object-contain mix-blend-multiply" />
+    : <img src={src} alt={f} title={f} className="h-7 w-auto max-w-[130px] object-contain" />
 }
 
 function Hero({ data }: { data: Data }) {
@@ -156,7 +157,7 @@ function Hero({ data }: { data: Data }) {
       <img src="gc-white.png" alt="" aria-hidden="true" className="absolute -left-24 bottom-24 w-[620px] opacity-[0.04] pointer-events-none" />
       <div className="relative px-6 sm:px-10 md:px-14 pt-28 md:pt-40 pb-12 md:pb-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
         <div>
-          <div className="flex items-center gap-3 text-sm text-white/60"><span className="w-8 h-px bg-garnet" />Darla Moore School of Business</div>
+          <a href="#/" className="inline-flex items-center gap-3 text-sm text-white/60 hover:text-white transition-colors"><span className="w-8 h-px bg-garnet" />Part of the Moore Finance Portfolio</a>
           <h1 className="mt-7 font-display text-[52px] sm:text-7xl xl:text-[78px] tracking-tight leading-[1.02]">Carolina Finance Scholars</h1>
           <p className="mt-6 font-display text-2xl md:text-3xl text-white/65 tracking-tight">Built for high-trajectory finance careers.</p>
           <div className="mt-12 flex flex-wrap gap-3">
@@ -190,7 +191,7 @@ function Hero({ data }: { data: Data }) {
                         : <img src={LOGOS[x.e.firm]} alt={x.e.firm} className="h-9 w-auto max-w-[220px] object-contain object-left" />}
                     </div>
                     <div className="absolute bottom-0 inset-x-0 pt-5 border-t border-gray-100 flex items-center gap-3.5">
-                      <img src={x.p.photo} alt="" loading="lazy" className="w-12 h-12 flex-none rounded-full object-cover object-top grayscale group-hover:grayscale-0 transition-[filter] duration-300" />
+                      <img src={x.p.photo} alt="" loading="lazy" className="w-12 h-12 flex-none rounded-full object-cover object-top" />
                       <div className="min-w-0 flex-1">
                         <div className="font-medium truncate">{x.p.name} <span className="text-ink/40 font-normal text-sm">· {x.alum ? 'Alum' : `Class of ${x.p.year}`}</span></div>
                         <div className="text-[13px] text-ink/60 truncate">{cleanTitle(x.e.title) || 'Summer Analyst'}</div>
@@ -297,9 +298,10 @@ function Alumni({ list }: { list: Person[] }) {
 function Program() {
   return (
     <section id="program" className="px-6 sm:px-10 md:px-14 py-16 md:py-24 max-w-[1400px] mx-auto">
-      <SectionHead>
-        <div className="max-w-md"><div className="font-display text-2xl tracking-tight">Class of 2029</div><p className="mt-2 text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p></div>
-      </SectionHead>
+      <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <h2 className="font-display text-4xl sm:text-5xl tracking-tight leading-[1.05]">Class of 2029</h2>
+        <p className="max-w-md text-ink/70 leading-relaxed">Tentative timeline for the cohort beginning in Spring 2027, as published by the Moore School. Later classes follow the same sequence a year later.</p>
+      </div>
       <div className="border-t border-gray-200">
         {TIMELINE.map(t => (
           <div key={t.when} className="grid md:grid-cols-[240px_1fr] gap-2 md:gap-10 py-6 border-b border-gray-200">
@@ -520,6 +522,7 @@ function Footer() {
           </div>
           <div className="space-y-2.5">
             <div className="text-white font-medium mb-3">Contact</div>
+            <a href="#/" className="flex items-center gap-1.5 text-white hover:text-white/80 transition-colors"><ArrowLeft className="w-3.5 h-3.5" /> Moore Finance Portfolio</a>
             <a href="mailto:financescholars@moore.sc.edu" className="block hover:text-white transition-colors">financescholars@moore.sc.edu</a>
             <a href="mailto:brandon.mendez@moore.sc.edu" className="block hover:text-white transition-colors">Brandon Mendez<span className="hidden sm:inline"> · </span><br className="sm:hidden" />brandon.mendez@moore.sc.edu</a>
             <a href="https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php" target="_blank" rel="noopener" className="block hover:text-white transition-colors">Official program page</a>
