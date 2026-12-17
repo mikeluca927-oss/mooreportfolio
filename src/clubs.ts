@@ -9,7 +9,10 @@ export type Club = {
   overview: string[]
   focus: string[]
   meets?: string
-  join?: string
+  join: string
+  membership?: string
+  joinLink?: Link
+  joinByEmail?: boolean
   board: Officer[]
   boardSource: string
   primary: Link
@@ -36,7 +39,9 @@ export const CLUBS: Club[] = [
       'Placements run roughly 60% banking, 20% consulting and 10% asset management. The full directory of scholars, alumni and firm-by-firm placements lives in this site’s Finance Scholars section.',
     ],
     focus: ['Investment banking', 'Consulting', 'Asset management'],
-    join: 'Freshmen apply in the second half of the fall semester to start in January.',
+    join: 'Applicants plan to complete the finance major coursework. Applications are reviewed in the second half of fall. Check the program page for the FINA 363 prerequisite, materials and next posted deadline.',
+    membership: 'Application required',
+    joinLink: { label: 'Check application details', href: 'https://sc.edu/study/colleges_schools/moore/study/finance/finance_scholars.php' },
     board: [{ name: 'Eric Powers', role: 'Academic Chair of Finance' }, { name: 'Brandon Mendez', role: 'Program contact' }],
     boardSource: 'Moore School',
     primary: { label: 'Open Finance Scholars', href: '#/finance-scholars' },
@@ -52,7 +57,8 @@ export const CLUBS: Club[] = [
       'Members earn the Bloomberg Market Concepts and Adventis FMC certifications, build three-statement, DCF and LBO models, get paired with alumni mentors, and finish by presenting a mock sell-side pitch to finance faculty.',
     ],
     focus: ['Financial modeling', 'Recruiting prep', 'Alumni mentorship'],
-    join: 'Freshmen apply through CFIA at the start of the fall semester.',
+    join: 'First-year students apply through CFIA at the start of fall. Check the Academy page for recruitment details.',
+    membership: 'First-year applicants',
     board: [
       { name: 'Kate Sniffen', role: 'Academy Co-Chair' },
       { name: 'Ryan Fronczak', role: 'Academy Co-Chair' },
@@ -71,7 +77,8 @@ export const CLUBS: Club[] = [
       'The fund is run through the finance department in partnership with the Business Partnership Foundation. Admission is by application, and Carolina Finance Scholars get preferred access.',
     ],
     focus: ['Portfolio management', 'Equity research', 'Real capital'],
-    join: 'Applications for the next class closed November 18. Watch the SMIF site for the next round.',
+    join: 'Admission to this for-credit fund is by application. Finance Scholars receive preferred access. Check the fund site for the next class and application window.',
+    membership: 'Application required',
     board: [],
     boardSource: 'Faculty-led course; student leadership is not listed publicly',
     primary: { label: 'Visit SMIF', href: 'https://www.uofscsmif.com' },
@@ -88,6 +95,8 @@ export const CLUBS: Club[] = [
     ],
     focus: ['Value investing', 'Stock pitches', 'Industry groups'],
     meets: 'Mondays, 7:00 pm, Moore School',
+    join: 'Undergraduates from a range of majors participate. Register on Garnet Gate to receive meeting and event announcements.',
+    joinLink: { label: 'Register on Garnet Gate', href: gg('thefund') },
     board: [
       { name: 'Pranav Murugesan', role: 'President' },
       { name: 'Ethan Brodman', role: 'President' },
@@ -105,6 +114,9 @@ export const CLUBS: Club[] = [
       'Members work through a curriculum in modeling, valuation and portfolio management, cover sectors from consumer to derivatives, and compete in investment competitions. The fund plans to put part of its returns back into scholarships.',
     ],
     focus: ['Long/short equity', 'Alternatives', 'Sector coverage'],
+    join: 'The fund lists spring 2027 as its next recruitment round. The first step is a résumé and a short essay about your interest in financial markets.',
+    membership: 'Application required',
+    joinLink: { label: 'View recruitment details', href: 'https://www.garnetfund.org/join' },
     board: [
       { name: 'Arav Patel', role: 'President' },
       { name: 'Chase McShane', role: 'Equities Portfolio Manager' },
@@ -132,6 +144,8 @@ export const CLUBS: Club[] = [
       'Quant Fund members build their own algorithms to evaluate equities and options, then put them to work in hackathons, case studies and trading competitions.',
     ],
     focus: ['Algorithmic trading', 'Options', 'Python'],
+    join: 'Interested in building trading algorithms? Email the club about experience requirements and the next meeting.',
+    joinByEmail: true,
     board: [{ name: 'Anisha Dasari', role: 'President' }, { name: 'Arnav Mehta', role: 'President' }],
     boardSource: GG,
     primary: { label: 'Open on Garnet Gate', href: gg('quantfund') },
@@ -145,6 +159,8 @@ export const CLUBS: Club[] = [
       'The South Carolina chapter of TAMID, a national nonprofit that connects American students with the Israeli economy. The program has three parts: a semester-long investment education track, a donor-funded fund that invests in Israeli firms, and internships with Israeli companies.',
     ],
     focus: ['Fund management', 'Consulting', 'International'],
+    join: 'Email the South Carolina chapter about eligibility and the next intake for its investment education track.',
+    joinByEmail: true,
     board: [
       { name: 'Drew Schwartz', role: 'President' },
       { name: 'Liya Mor Yossef', role: 'President' },
@@ -168,7 +184,9 @@ export const CLUBS: Club[] = [
     ],
     focus: ['Guest speakers', 'Modeling boot camps', 'Recruiting prep'],
     meets: 'Wednesdays, 7:00 pm, Moore School',
-    join: 'Open membership. Sign up on the CFIA site.',
+    join: 'All students can join. Complete CFIA’s membership form to join the mailing list and receive meeting updates.',
+    membership: 'Open membership',
+    joinLink: { label: 'Join CFIA', href: 'https://www.carolinafinanceandinvestment.com/take-action' },
     board: [
       { name: 'Ben Smith', role: 'President' },
       { name: 'Darya Tchavdarova', role: 'VP of Operations' },
@@ -193,7 +211,8 @@ export const CLUBS: Club[] = [
     ],
     focus: ['Markets', 'Investing competition', 'Guest speakers'],
     meets: 'Wednesdays, 7:00–8:00 pm',
-    join: 'No dues. Join on Garnet Gate and in the club GroupMe.',
+    join: 'Membership has no dues. Join on Garnet Gate, then use the club’s GroupMe for weekly updates.',
+    membership: 'No dues',
     board: [
       { name: 'Tyler Munsey', role: 'President' },
       { name: 'Panos Zavos', role: 'Vice President' },
@@ -217,6 +236,9 @@ export const CLUBS: Club[] = [
       'Members go through a modeling and investing curriculum, write equity research, pitch stocks, and network with alumni. No prior investing experience is required.',
     ],
     focus: ['Private equity', 'Private credit', 'Venture capital'],
+    join: 'Students can get started without investing experience. Ask the officers when the next modeling and investing cohort meets.',
+    membership: 'No experience required',
+    joinByEmail: true,
     board: [
       { name: 'Lorenzo Cardarelli', role: 'President' },
       { name: 'Drew Valle', role: 'Internal Chair' },
@@ -234,6 +256,8 @@ export const CLUBS: Club[] = [
       'A club for students who actively trade. Each market (forex, options, futures, crypto) has a student division head who presents on that market and helps members build strategies. All experience levels are welcome, and key information is shared online so members can follow along remotely.',
     ],
     focus: ['Day trading', 'Options & futures', 'Crypto'],
+    join: 'All trading experience levels are welcome. Join the GroupMe for meeting announcements and online discussions.',
+    membership: 'All experience levels',
     board: [
       { name: 'Siddh Patel', role: 'President' },
       { name: 'Valentin Di Stefano', role: 'Vice President' },
@@ -251,6 +275,8 @@ export const CLUBS: Club[] = [
       'Open to all USC students interested in wealth management or client-facing advisory work.',
     ],
     focus: ['Wealth management', 'Client planning', 'Case studies'],
+    join: 'All USC students interested in advisory work are welcome. Check Garnet Gate for the next monthly case session.',
+    membership: 'Open membership',
     board: [{ name: 'Joe Saurman', role: 'President' }],
     boardSource: GG,
     primary: { label: 'Open on Garnet Gate', href: gg('gamecock_wealth_management_club') },
@@ -263,6 +289,8 @@ export const CLUBS: Club[] = [
       'Carolina Finance Outreach partners with local middle schools, high schools and nonprofits to lead personal finance workshops. Members also get speakers, networking events and career panels.',
     ],
     focus: ['Financial literacy', 'Community service', 'Career panels'],
+    join: 'Join the club’s GroupMe to ask about the next workshop and how to volunteer to teach.',
+    joinLink: { label: 'Join the GroupMe', href: 'https://groupme.com/join_group/112053419/uhUKHrm8' },
     board: [
       { name: 'Ariella Robinson', role: 'President' },
       { name: 'Socrates Clinton', role: 'Vice President' },
@@ -284,6 +312,8 @@ export const CLUBS: Club[] = [
       'The Carolina Wealth Initiative brings personal finance education to local schools and nonprofits through workshops, guest speakers and in-person teaching.',
     ],
     focus: ['Financial literacy', 'Workshops', 'Outreach'],
+    join: 'Email the organizers to ask who can volunteer and when the next school or community workshop takes place.',
+    joinByEmail: true,
     board: [
       { name: 'Tyler Gossett', role: 'President' },
       { name: 'Harshil Shah', role: 'President' },
@@ -303,6 +333,9 @@ export const CLUBS: Club[] = [
       'GES is open to all full-time students and majors. Members discuss economic theory and current issues, mostly in seminar-style conversation, covering both the policy side and the business side of economics.',
     ],
     focus: ['Economics', 'Policy', 'Discussion'],
+    join: 'Full-time students in any major can participate. Join the GroupMe to find the next discussion.',
+    membership: 'All majors',
+    joinLink: { label: 'Join the GroupMe', href: 'https://groupme.com/join_group/117913359/Usy8gs2J' },
     board: [
       { name: 'Morgan Joye', role: 'President' },
       { name: 'Evan Lutes', role: 'Treasurer' },
@@ -321,6 +354,8 @@ export const CLUBS: Club[] = [
       'SCORE connects students with real estate professionals and Moore School alumni through recruiter tours, case competitions, professional development and industry news. Students from every major are welcome, and there are no dues.',
     ],
     focus: ['Commercial real estate', 'Case competitions', 'Recruiter tours'],
+    join: 'Students from any major can join without dues. Use the GroupMe to find the next tour, competition or meeting.',
+    membership: 'All majors',
     board: [
       { name: 'Johnny Beard', role: 'President' },
       { name: 'Alex Robinson', role: 'Vice President' },
@@ -341,6 +376,8 @@ export const CLUBS: Club[] = [
       'REI bills itself as the country’s first professional real estate fraternity. The chapter offers speaker events, mentorship, workshops and introductions to real estate professionals across the industry.',
     ],
     focus: ['Real estate', 'Mentorship', 'Professional fraternity'],
+    join: 'Ask the South Carolina chapter which students are eligible and when its next recruitment events take place.',
+    joinByEmail: true,
     board: [
       { name: 'Anthony Hanes', role: 'President' },
       { name: 'Danny Grajzl', role: 'Vice President' },
@@ -358,6 +395,8 @@ export const CLUBS: Club[] = [
       'An introduction to the residential side of real estate: buying and selling homes, licensing, personal branding, and what agents and brokers do day to day. Open to all majors.',
     ],
     focus: ['Residential real estate', 'Licensing', 'Brokerage'],
+    join: 'Students from any major are welcome. Check the Garnet Gate listing for events and membership contacts.',
+    membership: 'All majors',
     board: [{ name: 'Elizabeth Jackson', role: 'President' }],
     boardSource: GG,
     primary: { label: 'Open on Garnet Gate', href: gg('residentialrealestateclub') },
@@ -370,6 +409,8 @@ export const CLUBS: Club[] = [
       'The Lambda chapter of the international insurance, risk management and actuarial fraternity. Chapter meetings, off-campus networking and conferences connect members with insurers and brokers, with the goal of placing every member in an internship or full-time role.',
     ],
     focus: ['Insurance', 'Risk management', 'Actuarial'],
+    join: 'Email the Lambda chapter about membership requirements and its next meeting for students interested in insurance or risk management.',
+    joinByEmail: true,
     board: [
       { name: 'Brigit Vinnacombe', role: 'President' },
       { name: 'Elena Scourtis', role: 'President' },
@@ -393,6 +434,9 @@ export const CLUBS: Club[] = [
       'GCC prepares students for consulting recruiting with behavioral and case interview prep, speakers and info sessions with firms, and client projects. Its teams have won the Wharton undergraduate case competition and an international case competition in Norway.',
     ],
     focus: ['Case interviews', 'Client projects', 'Case competitions'],
+    join: 'GCC recruits by application. Check its recruitment page for the next application window and coffee chats.',
+    membership: 'Application required',
+    joinLink: { label: 'View GCC recruitment', href: 'https://www.gamecockconsulting.org/join' },
     board: [
       { name: 'Hanah Ciccarelli', role: 'President' },
       { name: 'Dustin King', role: 'Vice President' },
@@ -408,12 +452,15 @@ export const CLUBS: Club[] = [
     email: 'gamecockconsulting@gmail.com',
   },
   {
+    email: 'southcarolina@180dc.org',
     slug: '180dc', name: '180 Degrees Consulting', short: '180DC', category: 'Consulting & business',
     tagline: 'Pro bono consulting for nonprofits and social enterprises.',
     overview: [
       'The USC branch of the global student consultancy. Teams take on pro bono projects for nonprofits and socially driven businesses, building consulting skills on real client problems.',
     ],
     focus: ['Pro bono consulting', 'Nonprofits', 'Social impact'],
+    join: 'The South Carolina branch brings together students across disciplines. Ask about the next recruitment cycle for student consultants.',
+    joinByEmail: true,
     board: [
       { name: 'Harrison Cevasco', role: 'President' },
       { name: 'Hudson Garraux', role: 'Treasurer' },
@@ -434,6 +481,8 @@ export const CLUBS: Club[] = [
       'WIBC builds a networking community where USC women develop professional skills, meet employers and give back to the community. The Moore School’s Center for Financial Institutions has backed its finance programming.',
     ],
     focus: ['Networking', 'Professional development', 'Women in finance'],
+    join: 'Email the council to ask about joining its network and attending the next professional development event.',
+    joinByEmail: true,
     board: [
       { name: 'Ali Michaut', role: 'President' },
       { name: 'Sarah Grace Richardson', role: 'President' },
@@ -458,6 +507,9 @@ export const CLUBS: Club[] = [
       'USC’s chapter first arrived in 1958 and was rechartered in 2007. Open to all majors, it focuses on leadership, networking and professional skills, and its brothers place across banking, consulting and industry.',
     ],
     focus: ['Professional fraternity', 'Leadership', 'Networking'],
+    join: 'Students from all majors can take part in rush. Check the chapter’s recruitment FAQ for the process and ask about the next round.',
+    membership: 'All majors',
+    joinLink: { label: 'Read the rush FAQ', href: 'https://www.akpsiuofsc.com/rush-faqs.html' },
     board: [
       { name: 'Grace Johnson', role: 'President' },
       { name: 'Quinn Lovette', role: 'VP of Professionalism' },
@@ -480,6 +532,8 @@ export const CLUBS: Club[] = [
       'The Beta Gamma chapter was founded on the Horseshoe in 1929. It is built on brotherhood, service and professionalism, with professional development, faculty and alumni connections, service projects and leadership roles.',
     ],
     focus: ['Professional fraternity', 'Service', 'Alumni network'],
+    join: 'The chapter recruits business, economics and HRSM majors. Read the chapter FAQ for eligibility and rush details.',
+    joinLink: { label: 'Read the chapter FAQ', href: 'https://www.uofscdsp.com/faq-688065.html' },
     board: [
       { name: 'Jackson Matthews', role: 'President' },
       { name: 'Jay Patel', role: 'Senior Vice President' },
@@ -501,6 +555,8 @@ export const CLUBS: Club[] = [
       'Phi Chi Theta teaches practical business skills through workshops and speakers, and puts weight on connecting members with Moore School faculty. Corporate visits and recruiting trips round out the year.',
     ],
     focus: ['Professional fraternity', 'Workshops', 'Corporate visits'],
+    join: 'Contact the USC chapter to confirm eligible majors and ask about its next recruitment events.',
+    joinByEmail: true,
     board: [
       { name: 'Hannah Keller', role: 'President' },
       { name: 'Casey Stone', role: 'VP, Internal' },
@@ -520,6 +576,9 @@ export const CLUBS: Club[] = [
       'Phi Gamma Nu takes members from all majors and has them apply classroom skills to real projects, with an emphasis on giving back to their communities and industries.',
     ],
     focus: ['Professional fraternity', 'Projects', 'Service'],
+    join: 'Students from all majors can pursue membership. Use the USC chapter’s Garnet Gate listing to ask about local recruitment dates.',
+    membership: 'All majors',
+    joinLink: { label: 'Contact the USC chapter', href: gg('pgn') },
     board: [
       { name: 'Jesse Bishop', role: 'President' },
       { name: 'McKenna Kosofsky', role: 'Vice President' },
@@ -540,6 +599,9 @@ export const CLUBS: Club[] = [
     ],
     focus: ['Professional fraternity', 'International business', 'Leadership'],
     meets: 'Tuesdays, 7:30 pm, Moore School',
+    join: 'Students from any major can rush. Ask the USC chapter which upcoming events are open to prospective members.',
+    membership: 'All majors',
+    joinByEmail: true,
     board: [
       { name: 'Reagan Ward', role: 'Chief Executive Officer' },
       { name: 'Sophia Kistner', role: 'Chief Operating Officer' },
@@ -561,6 +623,9 @@ export const CLUBS: Club[] = [
       'The Gamma Beta chapter, founded in 1965, recognizes academic and professional excellence in accounting, finance and information systems. It hosts Meet the Firms and regular meetings with firms from across the country.',
     ],
     focus: ['Accounting', 'Honor society', 'Meet the Firms'],
+    join: 'The chapter has separate requirements for undergraduate accounting students and Master of Accountancy students. Check the coursework and GPA rules for your membership level.',
+    membership: 'Application required',
+    joinLink: { label: 'Check membership requirements', href: 'https://www.uscbetaalphapsi.com/newmembers' },
     board: [
       { name: 'Jake Buzanowski', role: 'President' },
       { name: 'Brett Markland', role: 'VP of Operations' },
