@@ -263,15 +263,21 @@ function Scholars({ list, onOpen }: { list: Person[]; onOpen: (p: Person) => voi
 function Alumni({ list }: { list: Person[] }) {
   const [q, setQ] = useState('')
   const f = q.trim().toLowerCase()
-  const shown = list.filter(p => !f || (p.name + ' ' + p.headline).toLowerCase().includes(f))
-  const groups = new Map<string, Person[]>()
-  shown.forEach(p => { const k = p.year ? String(p.year) : 'Year not listed'; groups.set(k, [...(groups.get(k) || []), p]) })
+  const groups = new Map<string, { person: Person; experience?: Exp }[]>()
+  for (const person of list) {
+    const experience = f ? person.exp?.find(e => e.firm.toLowerCase().includes(f)) : undefined
+    if (f && !experience && !(person.name + ' ' + person.headline).toLowerCase().includes(f)) continue
+    const year = person.year ? String(person.year) : 'Year not listed'
+    const entries = groups.get(year) || []
+    entries.push({ person, experience })
+    groups.set(year, entries)
+  }
   const keys = [...groups.keys()].sort((a, b) => (a === 'Year not listed' ? 1 : 0) - (b === 'Year not listed' ? 1 : 0) || +b - +a)
   return (
     <section id="alumni" className="bg-mist">
       <div className="px-6 sm:px-10 md:px-14 py-16 md:py-24 max-w-[1400px] mx-auto">
         <SectionHead>
-          <input value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Search by name or firm"
+          <input value={q} onChange={e => setQ(e.target.value)} type="search" aria-label="Search alumni by name or firm" placeholder="Search by name or firm"
             className="w-full md:w-80 bg-white border border-gray-200 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-ink/20" />
         </SectionHead>
         {keys.length === 0 && <p className="text-ink/60">No alumni match “{q}”.</p>}
@@ -279,12 +285,12 @@ function Alumni({ list }: { list: Person[] }) {
           <div key={k} className="grid md:grid-cols-[160px_1fr] gap-4 md:gap-10 py-8 border-t border-gray-300/70">
             <h3 className="font-display text-3xl tracking-tight">{k}</h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
-              {groups.get(k)!.sort(byName).map(p => (
+              {groups.get(k)!.sort((a, b) => byName(a.person, b.person)).map(({ person: p, experience }) => (
                 <a key={p.url} href={p.url} target="_blank" rel="noopener" className="group flex items-center gap-3.5">
                   <div className="w-12 h-12 flex-none rounded-full overflow-hidden bg-white"><Photo p={p} className="grayscale text-base" /></div>
                   <div className="min-w-0">
                     <div className="font-medium leading-tight group-hover:underline underline-offset-2">{p.name}</div>
-                    <div className="text-[13px] text-ink/60 leading-snug line-clamp-2">{p.headline}</div>
+                    <div className="text-[13px] text-ink/60 leading-snug">{experience ? [experience.title, experience.firm, experience.when].filter(Boolean).join(' · ') : p.headline}</div>
                   </div>
                 </a>
               ))}
@@ -754,7 +760,8 @@ function ClubCard({ c, i = 0 }: { c: Club; i?: number }) {
       </div>
       <div className="min-w-0 flex-1 sm:flex-none">
         <h3 className="sm:mt-5 font-display text-lg sm:text-2xl tracking-tight leading-tight">{c.name}</h3>
-        <p className="hidden sm:block mt-2 text-[14px] text-ink/65 leading-relaxed">{c.tagline}</p>
+        <p className="mt-1 sm:mt-2 text-[14px] text-ink/65 leading-relaxed">{c.tagline}</p>
+        {c.membership && <p className="mt-2 text-xs font-medium text-garnet">{c.membership}</p>}
       </div>
       <span className="hidden sm:inline-flex mt-auto pt-6 items-center gap-2 text-sm font-medium">
         {c.board.length ? `Board of ${c.board.length}` : 'Overview'}
@@ -886,6 +893,9 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
   const idx = CLUBS.indexOf(c)
   const next = CLUBS[(idx + 1) % CLUBS.length], prev = CLUBS[(idx - 1 + CLUBS.length) % CLUBS.length]
   const ext = (h: string) => !h.startsWith('#')
+  const joinLink = c.joinByEmail && c.email
+    ? { label: 'Email the organizers', href: 'mailto:' + c.email }
+    : c.joinLink ?? c.primary
   return (
     <>
       <header className="relative bg-[#0b0909] text-white overflow-hidden">
@@ -919,10 +929,13 @@ function ClubPage({ c, data, onOpen }: { c: Club; data: Data; onOpen: (p: Person
           <div className="mt-5 sm:mt-6 space-y-4 text-ink/75 leading-relaxed text-base sm:text-[17px] max-w-2xl">{c.overview.map((t, i) => <p key={i}>{t}</p>)}</div>
           <div className="mt-8 flex flex-wrap gap-2">{c.focus.map(t => <span key={t} className="text-[13px] font-medium rounded-full px-3 py-1.5 bg-garnet/10 text-garnet">{t}</span>)}</div>
         </div>
-        <aside className="bg-mist p-6 md:p-8 self-start">
-          <dl className="space-y-5 text-[15px]">
+        <aside className="order-first lg:order-none bg-mist p-6 md:p-8 self-start">
+          <h2 className="font-display text-2xl tracking-tight">How to join</h2>
+          <p className="mt-3 text-[15px] text-ink/80 leading-relaxed">{c.join}</p>
+          <a href={joinLink.href} {...(joinLink.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+            className="mt-4 inline-flex items-center rounded-lg bg-ink px-4 py-3 text-sm font-medium text-white hover:bg-ink/90">{joinLink.label}</a>
+          <dl className="mt-6 space-y-5 text-[15px]">
             {c.meets && <div><dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-garnet">Meets</dt><dd className="mt-1 text-ink/80">{c.meets}</dd></div>}
-            {c.join && <div><dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-garnet">How to join</dt><dd className="mt-1 text-ink/80">{c.join}</dd></div>}
             {c.email && <div><dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-garnet">Contact</dt><dd className="mt-1"><a href={`mailto:${c.email}`} className="inline-flex items-start gap-2 text-ink/80 hover:text-ink [overflow-wrap:anywhere]"><Mail className="w-4 h-4 flex-none mt-1" />{c.email}</a></dd></div>}
             <div><dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-garnet">Website</dt><dd className="mt-1"><a href={c.primary.href} {...(ext(c.primary.href) ? { target: '_blank', rel: 'noopener' } : {})} className="text-ink/80 hover:text-ink underline underline-offset-2 break-all">{ext(c.primary.href) ? c.primary.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : 'Finance Scholars section'}</a></dd></div>
           </dl>
